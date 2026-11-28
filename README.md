@@ -16,12 +16,16 @@ An offline-first native Android fitness journal built with Jetpack Compose, Clas
 <br>
 
 <p>
-  <img src="docs/screenshots/today.png" alt="Sprint Today screen with the 360-degree activity dial" width="260">
-  &nbsp;&nbsp;&nbsp;
-  <img src="docs/screenshots/training.png" alt="Sprint Training screen with curated routines and exercise library" width="260">
+  <img src="docs/screenshots/home-dark.png" alt="Sprint Home screen with the 360-degree activity dial in Dark Obsidian" width="210">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/training-dark.png" alt="Sprint Training screen with curated routines and exercise library" width="210">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/workout-dark.png" alt="Sprint Active Workout session with rest timer and set logging" width="210">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/workout-light.png" alt="Sprint Active Workout session in Porcelain Light" width="210">
 </p>
 
-<sub>Captured on the API 33 emulator in demo mode using synthetic data.</sub>
+<sub>Captured on the API 33 emulator running <strong>Sprint Preview</strong> (<code>0.1.0-alpha.2</code>) in offline Guest mode with synthetic workout data. See the full <a href="docs/screenshots/README.md">12-screen Dark &amp; Light gallery</a>.</sub>
 
 </div>
 
@@ -65,6 +69,22 @@ Read [`ARCHITECTURE.md`](ARCHITECTURE.md) for details on lease boundaries, atomi
 
 ---
 
+## Download & Install (Sprint Preview)
+
+Download the latest pre-release APK from **[GitHub Releases (`v0.1.0-alpha.2`)](https://github.com/abbasahamed/sprint-app/releases/tag/v0.1.0-alpha.2)** and verify its SHA-256 checksum before installing:
+
+```bash
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+**About Sprint Preview:**
+- Open-source portfolio preview distributed under a distinct application identity (`com.sprint.health.preview`, **Sprint Preview**).
+- Supports offline **Guest mode** out of the box with no owner-hosted backend or credentials configured.
+- Health data availability depends on on-device Health Connect providers or physical step sensors.
+- **Not** medically validated or production-certified.
+
+---
+
 ## Quick Start (Offline)
 
 Requires **JDK 21** and **Android SDK 36** (`minSdk 28`). Ordinary debug builds default to offline mode with empty backend configuration.
@@ -96,8 +116,10 @@ See [`docs/self-hosting.md`](docs/self-hosting.md) for PostgreSQL migration harn
 ## Security & Testing
 
 - **Account & Transport Hardening:** PKCE-only auth callbacks, redirect refusal on HTTP clients, server-assigned training-graph revisions (`put_training_graph_v3`), profile compare-and-set (`upsert_profile_v2`), and fail-closed release signing/origin gates.
-- **Public Verification Status:** Verified locally in this isolated public tree (JDK 21, offline-safe default config, API 33 emulator, and local loopback Supabase): **424 JVM tests**, **186 selected API 33 instrumentation tests**, **38 R8 configuration/artifact checks**, **0 lint errors** (debug & release), and **17 Supabase migrations** (`34/34` SQL, `34/34` graph HTTP, `27/27` profile HTTP).
-  - **Known Limitations:** Full-history sync replay remains (unchanged complete training graphs skip detail RPCs); scalar tables still rely on client-clock ordering; hosted staging, App Links `assetlinks.json`, production signing, and physical-device sensor/OEM battery trials are pending.
+- **Public Verification Status:** Verified in an isolated clean clone of this repository (JDK 21, offline-safe default config, API 33 emulator, and local loopback Supabase): **436 JVM tests**, **192/192 API 33 CI + UI instrumentation tests** (and **253** applicable offline instrumentation cases across runs), **54 R8 & preview configuration/artifact checks**, **0 lint errors** (debug & release), and **17 Supabase migrations** (`34/34` SQL, `34/34` graph HTTP, `27/27` profile HTTP). The minified signed `Sprint-v0.1.0-alpha.2.apk` passed `apksigner verify`, `aapt2 dump badging`, clean install, and same-key upgrade verification on API 33.
+  - **Known Limitations:**
+    - **Physical step-accuracy trials (Galaxy S23, `LocalRecordingClient`):** `14.29%` observed undercount on a 105-step handheld walk and `7.45%` observed undercount on a 510-step pocket walk; slow-walk and screen-off trials were not completed.
+    - **Sync & hosting:** Full-history sync replay remains (unchanged complete training graphs skip detail RPCs); scalar tables rely on client-clock ordering; no owner-hosted backend or App Links `assetlinks.json` is configured.
 
 Sprint is **not** production-ready or Play Store distributed. See [`SECURITY.md`](SECURITY.md) for vulnerability reporting.
 
