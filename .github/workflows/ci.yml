@@ -29,7 +29,7 @@ jobs:
       - run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug :app:lintRelease
       - run: python3 scripts/security/verify_r8_configuration.py --artifacts
   emulator:
-    runs-on: macos-14
+    runs-on: ubuntu-latest
     needs: offline
     steps:
       - uses: actions/checkout@v4
@@ -44,10 +44,13 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platforms;android-36" "build-tools;35.0.0"
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: 'yes'
         with:
           api-level: 33
-          arch: arm64
+          arch: x86_64
           profile: pixel_6
+          emulator-boot-timeout: 600
           script: >-
             ./gradlew :app:connectedDebugAndroidTest
             -Pandroid.testInstrumentationRunnerArguments.class=com.sprint.health.AccountIsolationTest,com.sprint.health.AccountNavigationSecurityTest,com.sprint.health.AccountSecurityIntegrationTest,com.sprint.health.AuthCallbackSecurityInstrumentedTest,com.sprint.health.ExperienceRestoredWorkoutTest,com.sprint.health.HealthOwnershipRoomTest,com.sprint.health.HealthOwnershipUiTest,com.sprint.health.OfflineSessionInstrumentedTest,com.sprint.health.PrivacyRecoveryInstrumentedTest,com.sprint.health.ProfileSyncInstrumentedTest,com.sprint.health.SyncAcknowledgmentInstrumentedTest,com.sprint.health.SyncAndPrivacyIntegrationTest,com.sprint.health.SyncDataIntegrityInstrumentedTest,com.sprint.health.SyncFailureContainmentInstrumentedTest,com.sprint.health.SyncIntegrityRepositoryTest,com.sprint.health.SyncWorkerInstrumentedTest,com.sprint.health.TrainingGraphLeaseTest,com.sprint.health.TrainingGraphRepositoryTest,com.sprint.health.data.local.SprintDatabaseMigrationTest,com.sprint.health.ExperienceComponentsTest,com.sprint.health.ExperiencePerformanceTest
