@@ -16,6 +16,7 @@ import org.junit.Test
 import java.net.HttpURLConnection
 import java.net.URL
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.util.UUID
 
@@ -73,12 +74,21 @@ class TrainingGraphBackendTest {
             assertTrue(scope.sync.syncAll(a.userId,a.accessToken) is SyncResult.Success)
             assertEquals(0,scope.sync.getPendingCount())
             val tables=listOf("user_workout_sessions","user_workout_exercises","user_workout_sets","user_workout_routines","user_routine_exercises","user_routine_sets")
+            val ownedRoots = mutableMapOf<String, JSONObject>()
             for(table in tables) {
                 val rows=remote.pullRecords(table,a.userId,null,a.accessToken).getOrThrow()
                 assertTrue(rows.length()>0)
                 for(i in 0 until rows.length()) assertEquals(a.userId,rows.getJSONObject(i).getString("user_id"))
                 assertEquals(0,remote.pullRecords(table,a.userId,null,b.accessToken).getOrThrow().length())
+                if (table == "user_workout_sessions" || table == "user_workout_routines") {
+                    assertEquals(1, rows.length())
+                    ownedRoots[table] = rows.getJSONObject(0)
+                }
             }
+            val canonicalSession = ownedRoots.getValue("user_workout_sessions")
+            val canonicalRoutine = ownedRoots.getValue("user_workout_routines")
+            assertEquals(workout.id, canonicalSession.getString("id"))
+            assertEquals(routineId, canonicalRoutine.getString("id"))
             assertEquals(2,remote.pullRecords("user_workout_sets",a.userId,null,a.accessToken).getOrThrow().length())
             close()
             assertTrue(context.deleteDatabase("sprint_health_user_${SprintDatabase.hashAccountId(a.userId)}.db"))
@@ -92,8 +102,20 @@ class TrainingGraphBackendTest {
             assertTrue(restored.database.workoutSessionDao().getCompletedSessions().isEmpty())
             assertTrue(restored.database.workoutRoutineDao().getAllRoutines().isEmpty())
             assertTrue(restored.sync.syncAll(a.userId,a.accessToken) is SyncResult.Success)
-            assertEquals(expected,restored.database.workoutSessionDao().getSessionWithExercises(workout.id))
-            assertEquals(expectedRoutine,restored.database.workoutRoutineDao().getRoutineWithExercises(routineId))
+            // Authoritative graph writers assign updated_at. Compare that field with the
+            // owner-authorized server row and retain exact equality for all original data.
+            assertEquals(expected.copy(session = expected.session.copy(
+                updatedAtEpochMs = OffsetDateTime.parse(canonicalSession.getString("updated_at")).toInstant().toEpochMilli()
+            )), restored.database.workoutSessionDao().getSessionWithExercises(workout.id))
+            assertEquals(expectedRoutine.copy(routine = expectedRoutine.routine.copy(
+                updatedAtEpochMs = OffsetDateTime.parse(canonicalRoutine.getString("updated_at")).toInstant().toEpochMilli()
+            )), restored.database.workoutRoutineDao().getRoutineWithExercises(routineId))
+            val sessionRevision = canonicalSession.getInt("revision")
+            val routineRevision = canonicalRoutine.getInt("revision")
+            assertTrue(sessionRevision > 0 && routineRevision > 0)
+            val state = restored.database.syncStateDao()
+            assertEquals(sessionRevision.toString(), state.getState("remote_revision:WORKOUT_SESSION:${workout.id}")?.value)
+            assertEquals(routineRevision.toString(), state.getState("remote_revision:WORKOUT_ROUTINE:$routineId")?.value)
             assertEquals(0,restored.sync.getPendingCount())
             repeat(2) { assertTrue(restored.sync.syncAll(a.userId,a.accessToken) is SyncResult.Success) }
             assertEquals(2,restored.database.workoutSetDao().getSetsForSession(workout.id).size)

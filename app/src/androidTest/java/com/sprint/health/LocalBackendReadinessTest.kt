@@ -81,19 +81,25 @@ class LocalBackendReadinessTest {
         val context=androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
         val observed=mutableListOf<String>()
         val isolatedName="session_namespace_test_${UUID.randomUUID()}"
+        val expectedPrefix = if (BuildConfig.SPRINT_LOCAL_BACKEND) {
+            "sprint_local_debug_auth_secure"
+        } else {
+            "sprint_auth_secure"
+        }
+        val expectedNames = setOf(expectedPrefix, "${expectedPrefix}_flows")
         val wrapped=object : android.content.ContextWrapper(context) {
             override fun getSharedPreferences(name: String,mode: Int): android.content.SharedPreferences {
                 observed+=name
-                if(BuildConfig.SPRINT_LOCAL_BACKEND) assertNotEquals("sprint_auth_secure",name)
-                else assertEquals("sprint_auth_secure",name)
-                return super.getSharedPreferences(isolatedName,mode)
+                assertTrue("Session and PKCE stores must stay inside the selected namespace", name in expectedNames)
+                return super.getSharedPreferences("${isolatedName}_$name",mode)
             }
         }
         val store=BackendConfiguration.sessionStore(wrapped)
-        assertEquals(1,observed.size)
+        assertEquals(2, observed.size)
+        assertEquals(expectedNames, observed.toSet())
         val alias=store.javaClass.getDeclaredField("keyAlias").apply { isAccessible=true }.get(store)
-        if(BuildConfig.SPRINT_LOCAL_BACKEND) assertNotEquals("SprintAuthKeyAlias",alias)
-        else assertEquals("SprintAuthKeyAlias",alias)
+        val expectedAlias = if (BuildConfig.SPRINT_LOCAL_BACKEND) "SprintLocalDebugAuthKeyAlias" else "SprintAuthKeyAlias"
+        assertEquals(expectedAlias, alias)
     }
 
 }
