@@ -1,0 +1,4 @@
+# Supabase CLI Local Runtime Artifacts & Caches
+.branches/
+.temp/
+
