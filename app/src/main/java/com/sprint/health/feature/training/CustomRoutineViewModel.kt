@@ -162,8 +162,13 @@ class CustomRoutineViewModel(
                         routineExerciseId = exId,
                         setNumber = setNum,
                         targetWeightGrams = null,
-                        targetReps = draft.targetReps.filter { it.isDigit() }.toIntOrNull() ?: 10,
-                        targetDurationSeconds = null
+                        targetReps = if (draft.exercise.mode == ExerciseMode.Reps) {
+                            defaultRepetitionTarget(draft.targetReps) ?: 10
+                        } else null,
+                        targetDurationSeconds = when (draft.exercise.mode) {
+                            ExerciseMode.Duration, ExerciseMode.Hold -> defaultDurationTargetSeconds(draft.targetReps)
+                            else -> null
+                        }
                     )
                 }
                 CustomRoutineExercise(

@@ -494,7 +494,11 @@ open class MainActivity : ComponentActivity() {
                                     onAuthorize = { p,history -> connected.authorize(p,history) },
                                     onDisconnect = { p,release -> connected.disconnect(p,release) },
                                     onRetryStop = { discard -> connected.retryStop(discard) },
-                                    onDiscardLegacy = { connected.discardLegacy() }
+                                    onDiscardLegacy = { connected.discardLegacy() },
+                                    // Existing gated flows: both re-check Sprint ownership before any OS prompt.
+                                    onRequestPermission = { p ->
+                                        if (p == DeviceHealthProvider.PhoneRecording) requestRecordingPermission() else requestStepPermission()
+                                    }
                                 )
                             },
                             onBack = back, onConnectedPermission = ::requestStepPermission,
@@ -548,29 +552,35 @@ open class MainActivity : ComponentActivity() {
     private fun requestStepPermission() {
         // OS permission is a separate decision, never an account ownership grant.
         // Missing Sprint authorization is resolved in Data sources.
-        val state=accountCoordinator.healthOwnership.state(DeviceHealthProvider.HealthConnect,connected.ownership.owner)
+        val target = connected
+        if (!target.isAuthorizedAccount()) return
+        val state=accountCoordinator.healthOwnership.state(DeviceHealthProvider.HealthConnect,target.ownership.owner)
         if(state !is HealthOwnershipState.Authorized && state !is HealthOwnershipState.PartialCoverage) {
-            val target=connected
             if(state==HealthOwnershipState.AuthorizationRequired || state==HealthOwnershipState.Revoked) {
                 protectedModels.ownershipPrompt.value=target
             } else Toast.makeText(this,com.sprint.health.feature.health.ownershipDescription(state, this),Toast.LENGTH_LONG).show()
             return
         }
-        val stepReq = connected.repository.connected.history.value.access == StepAccess.Required
-        val measReq = connected.measurementsRepository.history.value.let {
-            it.distanceAccess == MetricAccess.Required ||
-            it.energyAccess == MetricAccess.Required ||
-            it.exerciseAccess == MetricAccess.Required ||
-            it.sleepAccess == MetricAccess.Required
+        val stepAccess = target.repository.connected.history.value.access
+        val metricAccess = target.measurementsRepository.history.value.let {
+            listOf(it.distanceAccess, it.energyAccess, it.exerciseAccess, it.sleepAccess)
         }
-        if (!stepReq && !measReq) return
+        if (stepAccess == StepAccess.Denied || stepAccess == StepAccess.Revoked ||
+            metricAccess.any { it == MetricAccess.Denied || it == MetricAccess.Revoked }
+        ) {
+            openSystemScreen(Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS))
+            return
+        }
+        if (stepAccess != StepAccess.Required && MetricAccess.Required !in metricAccess) return
         try {
-            protectedModels.pendingHealthPermission=connected
-            protectedModels.pendingHealthGeneration=connected.ownership.registry.binding(DeviceHealthProvider.HealthConnect).generation
+            protectedModels.pendingHealthPermission=target
+            protectedModels.pendingHealthGeneration=target.ownership.registry.binding(DeviceHealthProvider.HealthConnect).generation
             launchStepPermissionRequest()
         } catch (_: ActivityNotFoundException) {
-            connected.repository.resume()
-            connected.measurementsRepository.resume()
+            protectedModels.pendingHealthPermission=null
+            protectedModels.pendingHealthGeneration=-1L
+            target.repository.resume()
+            target.measurementsRepository.resume()
             showUnavailableScreenMessage()
         }
     }
@@ -893,19 +903,11 @@ private fun SprintApp(
 
     val renderHealthStatus: (@Composable (java.time.LocalDate, Collection<java.time.LocalDate>) -> Unit)? = activityStatus?.let { status ->
         { date, period ->
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f || maxWidth < 300.dp) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        status(date, period)
-                        SprintTextAction("Data sources", { navigate(SprintRoute.DataSources) })
-                    }
-                } else {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Box(Modifier.weight(1f)) { status(date, period) }
-                        SprintTextAction("Data sources", { navigate(SprintRoute.DataSources) })
-                    }
-                }
+            // Status copy and its recovery action stack above the Data sources link at every
+            // width so long provider CTAs never compete for one row.
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                status(date, period)
+                SprintTextAction("Data sources", { navigate(SprintRoute.DataSources) })
             }
         }
     }

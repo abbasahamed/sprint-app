@@ -32,11 +32,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import java.util.Locale
@@ -111,10 +113,7 @@ fun WorkoutSessionScreen(
     // If persistent session is available, use modern persistent HUD
     if (persistentSession != null) {
         val isPaused = persistentSession.status == WorkoutStatus.PAUSED
-        val additional = if (persistentSession.lastActiveEpochMs != null) {
-            maxOf(0L, (System.currentTimeMillis() - persistentSession.lastActiveEpochMs) / 1000L)
-        } else 0L
-        val currentElapsed = persistentSession.elapsedSeconds + additional
+        val currentElapsed = persistentSession.liveElapsedSeconds(System.currentTimeMillis())
         val elapsedMinutes = currentElapsed / 60
         val elapsedSecondsRemainder = currentElapsed % 60
         val timerFormatted = String.format(Locale.US, "%02d:%02d", elapsedMinutes, elapsedSecondsRemainder)
@@ -152,7 +151,7 @@ fun WorkoutSessionScreen(
                         style = SprintTheme.typography.componentTitle,
                         color = colors.textPrimary,
                         fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
@@ -183,7 +182,7 @@ fun WorkoutSessionScreen(
                             .padding(horizontal = space.space12, vertical = 2.dp)
                     ) {
                         Text(
-                            text = if (isPaused) "PAUSED" else "ACTIVE SESSION",
+                            text = if (isPaused) "Paused" else "Active session",
                             style = SprintTheme.typography.badge,
                             color = if (isPaused) colors.statusWarning else colors.brandAccent
                         )
@@ -206,39 +205,68 @@ fun WorkoutSessionScreen(
             // 3. Rest Timer Banner (if active)
             state.restTimerRemainingSeconds?.let { restSecs ->
                 SprintGlassCard {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(space.space12)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(CircleShape)
-                                    .background(colors.brandAccent.copy(alpha = 0.15f))
-                                    .border(1.dp, colors.brandAccent.copy(alpha = 0.4f), CircleShape),
-                                contentAlignment = Alignment.Center
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val stacked = restBannerStacked(maxWidth, androidx.compose.ui.platform.LocalDensity.current.fontScale)
+                        val countdown: @Composable (Modifier) -> Unit = { countdownModifier ->
+                            Row(
+                                modifier = countdownModifier.semantics(mergeDescendants = true) {
+                                    contentDescription = "Rest interval, $restSecs seconds remaining"
+                                },
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(space.space12)
                             ) {
-                                SprintIcon(R.drawable.sprint_time, tint = colors.brandAccent, size = 20.dp)
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clip(CircleShape)
+                                        .background(colors.brandAccent.copy(alpha = 0.15f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    SprintIcon(R.drawable.sprint_time, tint = colors.brandAccent, size = 20.dp)
+                                }
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(
+                                        text = stringResource(R.string.sprint_ui_rest_interval_27693e),
+                                        style = SprintTheme.typography.badge,
+                                        color = colors.textActionAccent
+                                    )
+                                    // One text run so "remaining" wraps as a whole word, never mid-word.
+                                    val metric = SprintTheme.typography.secondaryMetric
+                                    val support = SprintTheme.typography.supportingLabel
+                                    Text(
+                                        text = androidx.compose.ui.text.buildAnnotatedString {
+                                            withStyle(metric.toSpanStyle().copy(color = colors.textPrimary)) { append("${restSecs}s") }
+                                            withStyle(support.toSpanStyle().copy(color = colors.textSecondary)) { append(" remaining") }
+                                        },
+                                        style = metric
+                                    )
+                                }
                             }
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(
-                                    text = stringResource(R.string.sprint_ui_rest_interval_27693e),
-                                    style = SprintTheme.typography.badge,
-                                    color = colors.textActionAccent
+                        }
+                        if (stacked) {
+                            Column(verticalArrangement = Arrangement.spacedBy(space.space12)) {
+                                countdown(Modifier.fillMaxWidth())
+                                SprintSecondaryButton(
+                                    stringResource(R.string.sprint_ui_skip_3da474),
+                                    viewModel::skipRestTimer,
+                                    modifier = Modifier.fillMaxWidth()
                                 )
-                                Text(
-                                    text = "${restSecs}s remaining",
-                                    style = SprintTheme.typography.secondaryMetric,
-                                    color = colors.textPrimary
+                            }
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(space.space12)
+                            ) {
+                                // The countdown yields width first; Skip always keeps its full label.
+                                countdown(Modifier.weight(1f))
+                                SprintSecondaryButton(
+                                    stringResource(R.string.sprint_ui_skip_3da474),
+                                    viewModel::skipRestTimer,
+                                    modifier = Modifier.widthIn(min = 72.dp)
                                 )
                             }
                         }
-                        SprintSecondaryButton(stringResource(R.string.sprint_ui_skip_3da474), viewModel::skipRestTimer)
                     }
                 }
             }
@@ -501,12 +529,12 @@ private fun ExerciseSetLoggerCard(
                             color = colors.brandAccent
                         )
                     }
-                    Column {
+                    Column(Modifier.weight(1f)) {
                         Text(
                             text = exercise.exerciseNameSnapshot,
                             style = SprintTheme.typography.sectionHeading,
                             color = colors.textPrimary,
-                            maxLines = 1,
+                            maxLines = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 3 else 2,
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
@@ -525,73 +553,50 @@ private fun ExerciseSetLoggerCard(
 
             SprintDivider()
 
-            // Tabular Header Row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = space.space4),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "SET",
-                    style = SprintTheme.typography.badge,
-                    color = colors.textSecondary,
-                    modifier = Modifier.width(36.dp),
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    text = "PREVIOUS",
-                    style = SprintTheme.typography.badge,
-                    color = colors.textSecondary,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = space.space8)
-                )
-                Text(
-                    text = weightUnit.symbol.uppercase(Locale.US),
-                    style = SprintTheme.typography.badge,
-                    color = colors.textSecondary,
-                    modifier = Modifier.width(68.dp),
-                    textAlign = TextAlign.Center
-                )
-                Spacer(Modifier.width(space.space8))
-                Text(
-                    text = "REPS",
-                    style = SprintTheme.typography.badge,
-                    color = colors.textSecondary,
-                    modifier = Modifier.width(56.dp),
-                    textAlign = TextAlign.Center
-                )
-                Spacer(Modifier.width(space.space8))
-                Box(
-                    modifier = Modifier.width(44.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    SprintIcon(
-                        icon = R.drawable.sprint_check,
-                        tint = colors.textSecondary,
-                        size = 14.dp
-                    )
-                }
-            }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val layout = setTableLayout(maxWidth, androidx.compose.ui.platform.LocalDensity.current.fontScale)
+                Column(verticalArrangement = Arrangement.spacedBy(space.space12)) {
+                    if (layout == SetTableLayout.Table) {
+                        // Visual column header; each field carries its own accessible label.
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = space.space4)
+                                .clearAndSetSemantics { },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            SetHeaderLabel("Set", Modifier.width(36.dp), TextAlign.Center)
+                            SetHeaderLabel("Previous", Modifier.weight(1f).padding(horizontal = space.space8))
+                            SetHeaderLabel(weightUnit.symbol, Modifier.width(SetWeightFieldWidth), TextAlign.Center)
+                            Spacer(Modifier.width(space.space8))
+                            SetHeaderLabel("Reps", Modifier.width(SetRepsFieldWidth), TextAlign.Center)
+                            Spacer(Modifier.width(space.space8))
+                            Box(Modifier.width(48.dp), contentAlignment = Alignment.Center) {
+                                SprintIcon(icon = R.drawable.sprint_check, tint = colors.textSecondary, size = 14.dp)
+                            }
+                        }
+                    }
 
-            // Sets Rows
-            exercise.sets.forEachIndexed { index, setItem ->
-                val prev = previousPerformances.find { it.setNumber == setItem.setNumber }
-                val resources = androidx.compose.ui.platform.LocalResources.current
-                val prevFormatted = previousPerformanceLabel(prev, weightUnit) { count ->
-                    resources.getQuantityString(R.plurals.sprint_repetition_count, count, count)
-                }
+                    // Sets Rows
+                    exercise.sets.forEachIndexed { index, setItem ->
+                        val prev = previousPerformances.find { it.setNumber == setItem.setNumber }
+                        val resources = androidx.compose.ui.platform.LocalResources.current
+                        val prevFormatted = previousPerformanceLabel(prev, weightUnit) { count ->
+                            resources.getQuantityString(R.plurals.sprint_repetition_count, count, count)
+                        }
 
-                SetTableRow(
-                    set = setItem,
-                    setIndex = index + 1,
-                    previousFormatted = prevFormatted,
-                    weightUnit = weightUnit,
-                    onUpdate = onUpdateSet,
-                    onToggleComplete = onToggleComplete,
-                    onDelete = { onRemoveSet(setItem.id) }
-                )
+                        SetTableRow(
+                            set = setItem,
+                            setIndex = index + 1,
+                            previousFormatted = prevFormatted,
+                            weightUnit = weightUnit,
+                            onUpdate = onUpdateSet,
+                            onToggleComplete = onToggleComplete,
+                            onDelete = { onRemoveSet(setItem.id) },
+                            layout = layout
+                        )
+                    }
+                }
             }
 
             // Add Set Button
@@ -605,6 +610,24 @@ private fun ExerciseSetLoggerCard(
     }
 }
 
+internal val SetWeightFieldWidth = 68.dp
+internal val SetRepsFieldWidth = 56.dp
+
+@Composable
+private fun SetHeaderLabel(text: String, modifier: Modifier, textAlign: TextAlign? = null) {
+    Text(
+        text = text,
+        style = SprintTheme.typography.badge,
+        color = SprintTheme.colors.textSecondary,
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Ellipsis,
+        textAlign = textAlign,
+        modifier = modifier
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun SetTableRow(
     set: WorkoutSet,
@@ -613,7 +636,8 @@ internal fun SetTableRow(
     weightUnit: WeightUnit,
     onUpdate: (WorkoutSet) -> Unit,
     onToggleComplete: (WorkoutSet, Boolean) -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    layout: SetTableLayout = SetTableLayout.Table
 ) {
     val colors = SprintTheme.colors
     val space = SprintTheme.spacing
@@ -633,6 +657,7 @@ internal fun SetTableRow(
     var showEffort by remember(set.id) { mutableStateOf(false) }
     var effortInput by remember(set.rpe) { mutableStateOf(set.rpe?.toString() ?: "") }
     val isDone = set.isCompleted
+    val stacked = layout == SetTableLayout.Stacked
     val rowBackground by animateColorAsState(
         if (isDone) colors.selectedSurface else colors.surfaceElevated.copy(alpha = 0.5f),
         tween(motion.durationFast), label = "Set completion"
@@ -640,6 +665,124 @@ internal fun SetTableRow(
     val completeLabel = stringResource(
         if (isDone) R.string.sprint_set_incomplete else R.string.sprint_set_complete, setIndex
     )
+    val previous = previousFormatted.ifBlank { "—" }
+
+    val setBadge: @Composable () -> Unit = {
+        Box(
+            modifier = Modifier
+                .widthIn(min = 36.dp)
+                .heightIn(min = 28.dp)
+                .clip(SprintTheme.shapes.pill)
+                .background(if (isDone) colors.brandAccent.copy(alpha = 0.2f) else colors.surfaceElevated)
+                .border(1.dp, if (isDone) colors.brandAccent.copy(alpha = 0.5f) else colors.divider, SprintTheme.shapes.pill)
+                .semantics { contentDescription = "Set $setIndex" },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "$setIndex",
+                style = SprintTheme.typography.badge,
+                color = if (isDone) colors.brandAccent else colors.textSecondary
+            )
+        }
+    }
+
+    val weightField: @Composable (Modifier) -> Unit = { fieldModifier ->
+        BasicTextField(
+            value = weightInput,
+            onValueChange = { input ->
+                weightInput = input
+                onUpdate(set.copy(weightGrams = WeightUnitConverter.parseInputToGrams(input, weightUnit)))
+            },
+            modifier = fieldModifier.semantics { contentDescription = "Weight, ${weightUnit.symbol}, set $setIndex" },
+            singleLine = true,
+            textStyle = SprintTheme.typography.body.copy(
+                color = colors.textPrimary,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            ),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Decimal,
+                imeAction = ImeAction.Next
+            ),
+            keyboardActions = KeyboardActions(
+                onNext = { focus.moveFocus(FocusDirection.Right) }
+            ),
+            cursorBrush = SolidColor(colors.brandAccent),
+            decorationBox = { innerTextField ->
+                SetFieldFrame {
+                    if (weightInput.isEmpty()) {
+                        Text(
+                            if (stacked) weightUnit.symbol else "—",
+                            style = SprintTheme.typography.caption,
+                            color = colors.textSecondary
+                        )
+                    }
+                    innerTextField()
+                }
+            }
+        )
+    }
+
+    val repsField: @Composable (Modifier) -> Unit = { fieldModifier ->
+        BasicTextField(
+            value = repsInput,
+            onValueChange = { input ->
+                repsInput = input.filter(Char::isDigit).take(4)
+                onUpdate(set.copy(reps = repsInput.toIntOrNull()))
+            },
+            modifier = fieldModifier.semantics {
+                text = AnnotatedString("Reps")
+            },
+            singleLine = true,
+            textStyle = SprintTheme.typography.body.copy(
+                color = colors.textPrimary,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            ),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { focus.clearFocus() }
+            ),
+            cursorBrush = SolidColor(colors.brandAccent),
+            decorationBox = { innerTextField ->
+                SetFieldFrame {
+                    if (repsInput.isEmpty()) {
+                        Text("Reps", style = SprintTheme.typography.caption, color = colors.textSecondary, maxLines = 1)
+                    }
+                    innerTextField()
+                }
+            }
+        )
+    }
+
+    val completion: @Composable () -> Unit = {
+        Box(
+            modifier = Modifier
+                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                .clip(SprintTheme.shapes.controlSmall)
+                .background(if (isDone) colors.brandAccent else colors.surfaceElevated)
+                .border(1.dp, if (isDone) colors.brandAccent else colors.divider, SprintTheme.shapes.controlSmall)
+                .semantics { contentDescription = completeLabel }
+                .toggleable(
+                    value = isDone,
+                    role = Role.Checkbox,
+                    onValueChange = { checked ->
+                        onToggleComplete(set, checked)
+                        if (checked) haptic(SprintHaptic.Confirmation)
+                    }
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            SprintIcon(
+                icon = R.drawable.sprint_check,
+                tint = if (isDone) colors.onBrandAccent else colors.textSecondary,
+                size = 18.dp
+            )
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -650,167 +793,73 @@ internal fun SetTableRow(
             .padding(horizontal = space.space4, vertical = space.space8),
         verticalArrangement = Arrangement.spacedBy(space.space4)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Set number badge
-            Box(
-                modifier = Modifier
-                    .width(36.dp)
-                    .height(28.dp)
-                    .clip(SprintTheme.shapes.pill)
-                    .background(if (isDone) colors.brandAccent.copy(alpha = 0.2f) else colors.surfaceElevated)
-                    .border(1.dp, if (isDone) colors.brandAccent.copy(alpha = 0.5f) else colors.divider, SprintTheme.shapes.pill),
-                contentAlignment = Alignment.Center
+        if (stacked) {
+            // Line 1: set number and the full previous reading, free to wrap by word.
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = space.space4),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(space.space8)
             ) {
+                setBadge()
                 Text(
-                    text = "$setIndex",
-                    style = SprintTheme.typography.badge,
-                    color = if (isDone) colors.brandAccent else colors.textSecondary
+                    text = "Previous $previous",
+                    style = SprintTheme.typography.caption,
+                    color = colors.textSecondary,
+                    modifier = Modifier.weight(1f)
                 )
             }
-
-            // Previous performance
-            Text(
-                text = previousFormatted.ifBlank { "—" },
-                style = SprintTheme.typography.caption,
-                color = colors.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = space.space8)
-            )
-
-            // Compact Weight input field
-            BasicTextField(
-                value = weightInput,
-                onValueChange = { input ->
-                    weightInput = input
-                    onUpdate(set.copy(weightGrams = WeightUnitConverter.parseInputToGrams(input, weightUnit)))
-                },
-                singleLine = true,
-                textStyle = SprintTheme.typography.body.copy(
-                    color = colors.textPrimary,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center
-                ),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Decimal,
-                    imeAction = ImeAction.Next
-                ),
-                keyboardActions = KeyboardActions(
-                    onNext = { focus.moveFocus(FocusDirection.Right) }
-                ),
-                cursorBrush = SolidColor(colors.brandAccent),
-                decorationBox = { innerTextField ->
-                    Box(
-                        modifier = Modifier
-                            .width(68.dp)
-                            .height(38.dp)
-                            .clip(SprintTheme.shapes.controlSmall)
-                            .background(colors.surface)
-                            .border(1.dp, colors.divider, SprintTheme.shapes.controlSmall)
-                            .padding(horizontal = space.space4),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (weightInput.isEmpty()) {
-                            Text("—", style = SprintTheme.typography.caption, color = colors.textSecondary)
-                        }
-                        innerTextField()
-                    }
-                }
-            )
-
-            Spacer(Modifier.width(space.space8))
-
-            // Compact Reps input field
-            BasicTextField(
-                value = repsInput,
-                onValueChange = { input ->
-                    repsInput = input.filter(Char::isDigit).take(4)
-                    onUpdate(set.copy(reps = repsInput.toIntOrNull()))
-                },
-                modifier = Modifier.semantics {
-                    text = AnnotatedString("Reps")
-                },
-                singleLine = true,
-                textStyle = SprintTheme.typography.body.copy(
-                    color = colors.textPrimary,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center
-                ),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
-                ),
-                keyboardActions = KeyboardActions(
-                    onDone = { focus.clearFocus() }
-                ),
-                cursorBrush = SolidColor(colors.brandAccent),
-                decorationBox = { innerTextField ->
-                    Box(
-                        modifier = Modifier
-                            .width(56.dp)
-                            .height(38.dp)
-                            .clip(SprintTheme.shapes.controlSmall)
-                            .background(colors.surface)
-                            .border(1.dp, colors.divider, SprintTheme.shapes.controlSmall)
-                            .padding(horizontal = space.space4),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (repsInput.isEmpty()) {
-                            Text("Reps", style = SprintTheme.typography.caption, color = colors.textSecondary)
-                        }
-                        innerTextField()
-                    }
-                }
-            )
-
-            Spacer(Modifier.width(space.space8))
-
-            // Completion Checkbox
-            Box(
-                modifier = Modifier
-                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                    .clip(SprintTheme.shapes.controlSmall)
-                    .background(if (isDone) colors.brandAccent else colors.surfaceElevated)
-                    .border(1.dp, if (isDone) colors.brandAccent else colors.divider, SprintTheme.shapes.controlSmall)
-                    .semantics { contentDescription = completeLabel }
-                    .toggleable(
-                        value = isDone,
-                        role = Role.Checkbox,
-                        onValueChange = { checked ->
-                            onToggleComplete(set, checked)
-                            if (checked) haptic(SprintHaptic.Confirmation)
-                        }
-                    ),
-                contentAlignment = Alignment.Center
+            // Line 2: inputs share the width; completion keeps a 48dp target.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(space.space8)
             ) {
-                SprintIcon(
-                    icon = R.drawable.sprint_check,
-                    tint = if (isDone) colors.onBrandAccent else colors.textSecondary,
-                    size = 18.dp
+                weightField(Modifier.weight(1f))
+                repsField(Modifier.weight(1f))
+                completion()
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                setBadge()
+                Text(
+                    text = previous,
+                    style = SprintTheme.typography.caption,
+                    color = colors.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = space.space8)
+                        .semantics { contentDescription = "Previous $previous" }
                 )
+                weightField(Modifier.width(SetWeightFieldWidth))
+                Spacer(Modifier.width(space.space8))
+                repsField(Modifier.width(SetRepsFieldWidth))
+                Spacer(Modifier.width(space.space8))
+                completion()
             }
         }
 
-        // Secondary row: Quick Adjustments and Delete Set
+        // Quick adjustments wrap at large text; delete keeps its own 48dp target.
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = space.space4),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(space.space4)
         ) {
-            Row(
+            FlowRow(
+                modifier = Modifier.weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(space.space4),
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.Center
             ) {
                 val step = if (weightUnit == WeightUnit.LBS) 5.0 else 2.5
                 QuickWeightChip(
                     label = "-$step",
+                    accessibilityLabel = "Decrease weight by $step ${weightUnit.symbol}",
                     onClick = {
                         val currentDisplay = weightInput.toDoubleOrNull() ?: 0.0
                         val newDisplay = maxOf(0.0, currentDisplay - step)
@@ -820,6 +869,7 @@ internal fun SetTableRow(
                 )
                 QuickWeightChip(
                     label = "+$step",
+                    accessibilityLabel = "Increase weight by $step ${weightUnit.symbol}",
                     onClick = {
                         val currentDisplay = weightInput.toDoubleOrNull() ?: 0.0
                         val newDisplay = currentDisplay + step
@@ -827,24 +877,14 @@ internal fun SetTableRow(
                         onUpdate(set.copy(weightGrams = WeightUnitConverter.parseInputToGrams(weightInput, weightUnit)))
                     }
                 )
-                // RPE Chip
-                Box(
-                    modifier = Modifier
-                        .clip(SprintTheme.shapes.pill)
-                        .clickable { showEffort = true }
-                        .background(colors.surface)
-                        .border(1.dp, colors.divider, SprintTheme.shapes.pill)
-                        .padding(horizontal = space.space8, vertical = 2.dp)
-                ) {
-                    Text(
-                        text = if (set.rpe == null) "RPE" else "RPE ${set.rpe}",
-                        style = SprintTheme.typography.badge,
-                        color = if (set.rpe != null) colors.textActionAccent else colors.textSecondary
-                    )
-                }
+                QuickWeightChip(
+                    label = if (set.rpe == null) "RPE" else "RPE ${set.rpe}",
+                    accessibilityLabel = null,
+                    highlighted = set.rpe != null,
+                    onClick = { showEffort = true }
+                )
             }
 
-            // Delete action
             SprintIconButton(
                 icon = R.drawable.sprint_trash,
                 label = "Delete set $setIndex",
@@ -1224,23 +1264,51 @@ private fun LegacyWorkoutSessionContent(
 @Composable
 private fun QuickWeightChip(
     label: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    accessibilityLabel: String? = null,
+    highlighted: Boolean = false
 ) {
     val colors = SprintTheme.colors
     val space = SprintTheme.spacing
+    // The visual chip stays compact; the interactive bounds expand to the 48dp minimum.
     Box(
         modifier = Modifier
+            .sizeIn(minWidth = SprintTheme.spacing.minimumTouchTarget, minHeight = SprintTheme.spacing.minimumTouchTarget)
             .clip(SprintTheme.shapes.pill)
-            .clickable(onClick = onClick)
-            .background(colors.surfaceElevated)
-            .border(1.dp, colors.divider, SprintTheme.shapes.pill)
-            .padding(horizontal = space.space8, vertical = 2.dp),
+            .clickable(role = Role.Button, onClick = onClick)
+            .then(if (accessibilityLabel != null) Modifier.semantics { contentDescription = accessibilityLabel } else Modifier),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = label,
-            style = SprintTheme.typography.badge,
-            color = colors.textSecondary
-        )
+        Box(
+            modifier = Modifier
+                .clip(SprintTheme.shapes.pill)
+                .background(if (highlighted) colors.surface else colors.surfaceElevated)
+                .border(1.dp, colors.divider, SprintTheme.shapes.pill)
+                .padding(horizontal = space.space8, vertical = space.space4),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = label,
+                style = SprintTheme.typography.badge,
+                color = if (highlighted) colors.textActionAccent else colors.textSecondary,
+                maxLines = 1
+            )
+        }
     }
+}
+
+@Composable
+private fun SetFieldFrame(content: @Composable BoxScope.() -> Unit) {
+    val colors = SprintTheme.colors
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(SprintTheme.shapes.controlSmall)
+            .background(colors.surface)
+            .border(1.dp, colors.divider, SprintTheme.shapes.controlSmall)
+            .padding(horizontal = SprintTheme.spacing.space4, vertical = SprintTheme.spacing.space4),
+        contentAlignment = Alignment.Center,
+        content = content
+    )
 }

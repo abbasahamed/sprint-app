@@ -9,6 +9,10 @@ data class TodayMeasurements(
     val steps: Long? = null,
     val stepState: SprintMetricDisplay = SprintMetricDisplay.Unavailable.Missing,
     val goal: Long? = null,
+    /** Provider of the visible step value; null when no authoritative source is known. */
+    val stepSource: com.sprint.health.feature.health.StepSourceAttribution? = null,
+    /** The visible step reading may not cover the whole day (forward-only or partial recording). */
+    val stepCoverageMayBeLimited: Boolean = false,
     val distance: SprintMetricDisplay = SprintMetricDisplay.Unavailable.Missing,
     val energy: SprintMetricDisplay = SprintMetricDisplay.Unavailable.Missing,
     val activeTime: SprintMetricDisplay = SprintMetricDisplay.Unavailable.Missing,

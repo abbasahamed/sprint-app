@@ -234,7 +234,7 @@ fun SprintHealthHighlight(
                     text = statusText,
                     style = type.caption,
                     color = if (state is SprintMetricDisplay.Unavailable) colors.statusWarning else colors.textSecondary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }

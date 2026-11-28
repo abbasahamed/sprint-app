@@ -41,4 +41,20 @@ class RoutineEditingExperienceTest {
         assertEquals(73,saved.exercises[1].restSeconds)
         assertEquals(4,saved.exercises[1].sets.size)
     }
+
+    @Test fun timedRoutineTargetsArePersistedAsSeconds() = runTest {
+        val repo = SavedRoutines()
+        val viewModel = CustomRoutineViewModel(repo, backgroundScope)
+        val exercise = ExerciseCatalog.allExercises.first { it.mode == ExerciseMode.Duration }
+        viewModel.setName("Synthetic timed routine")
+        viewModel.addExercise(exercise)
+        viewModel.updateExercise(0, 2, "20–30 min", 60)
+
+        viewModel.saveRoutine {}
+        testScheduler.runCurrent()
+
+        val sets = repo.records.value.single().exercises.single().sets
+        assertEquals(listOf(1_200, 1_200), sets.map { it.targetDurationSeconds })
+        assertTrue(sets.all { it.targetReps == null })
+    }
 }

@@ -159,7 +159,7 @@ fun WelcomeScreen(
         ) {
             // Tier 1: Primary Full-Width Athletic Action
             SprintPrimaryButton(
-                label = stringResource(R.string.sprint_ui_create_account_eff4fd),
+                label = stringResource(R.string.sprint_ui_create_account_aaf374),
                 onClick = onNavigateToRegister,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -169,24 +169,34 @@ fun WelcomeScreen(
 
             Spacer(modifier = Modifier.height(spacing.space12))
 
-            // Tier 2: Split Secondary Card Row (Email & Google)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(spacing.space12)
-            ) {
-                SprintSecondaryCardButton(
-                    label = stringResource(R.string.sprint_ui_sign_in_with_email_72c9a1),
-                    onClick = onNavigateToLogin,
-                    icon = R.drawable.sprint_mail,
-                    modifier = Modifier.weight(1f)
-                )
-
-                SprintSecondaryCardButton(
-                    label = stringResource(R.string.sprint_ui_continue_with_google_ccc5b0),
-                    onClick = onGoogleSignIn,
-                    icon = R.drawable.sprint_google,
-                    modifier = Modifier.weight(1f)
-                )
+            // Tier 2: Email & Google. Side by side only when both full labels fit on one line;
+            // otherwise they stack so neither label is clipped or broken mid-word.
+            val emailLabel = stringResource(R.string.sprint_ui_sign_in_with_email_72c9a1)
+            val googleLabel = stringResource(R.string.sprint_ui_continue_with_google_ccc5b0)
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            val buttonStyle = SprintTheme.typography.button
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val half = (maxWidth - spacing.space12) / 2
+                // Icon 18dp + gap 8dp + horizontal padding 2 × 12dp + border allowance.
+                val chrome = 18.dp + spacing.space8 + spacing.space12 * 2 + 4.dp
+                val fitsSideBySide = listOf(emailLabel, googleLabel).all { label ->
+                    with(density) { measurer.measure(label, buttonStyle, maxLines = 1).size.width.toDp() } + chrome <= half
+                }
+                if (fitsSideBySide) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(spacing.space12)
+                    ) {
+                        SprintSecondaryCardButton(emailLabel, onNavigateToLogin, Modifier.weight(1f), icon = R.drawable.sprint_mail)
+                        SprintSecondaryCardButton(googleLabel, onGoogleSignIn, Modifier.weight(1f), icon = R.drawable.sprint_google)
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(spacing.space8)) {
+                        SprintSecondaryCardButton(emailLabel, onNavigateToLogin, Modifier.fillMaxWidth(), icon = R.drawable.sprint_mail)
+                        SprintSecondaryCardButton(googleLabel, onGoogleSignIn, Modifier.fillMaxWidth(), icon = R.drawable.sprint_google)
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.height(spacing.space12))

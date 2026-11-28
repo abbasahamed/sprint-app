@@ -153,11 +153,7 @@ class TrainingViewModel(
                 delay(1000L)
                 val currentSession = _uiState.value.activeWorkoutSession ?: break
                 if (currentSession.status == WorkoutStatus.ACTIVE) {
-                    val additional = if (currentSession.lastActiveEpochMs != null) {
-                        val delta = (System.currentTimeMillis() - currentSession.lastActiveEpochMs) / 1000L
-                        delta.coerceIn(0L, 14400L) // Defensive cap against clock changes/reboots
-                    } else 0L
-                    val currentElapsed = currentSession.elapsedSeconds + additional
+                    val currentElapsed = currentSession.liveElapsedSeconds(System.currentTimeMillis())
 
                     _uiState.update { current ->
                         current.copy(
@@ -252,7 +248,7 @@ class TrainingViewModel(
                     workoutRepository.addSetToExercise(
                         exerciseId = added.id,
                         weightGrams = null,
-                        reps = exercise.defaultRepsOrDuration.filter { it.isDigit() }.toIntOrNull() ?: 10
+                        reps = if (exercise.mode == ExerciseMode.Reps) defaultRepetitionTarget(exercise.defaultRepsOrDuration) ?: 10 else null
                     )
                 }
                 loadPreviousPerformances(session)
@@ -298,7 +294,7 @@ class TrainingViewModel(
                 repo.addSetToExercise(
                     exerciseId = added.id,
                     weightGrams = null,
-                    reps = exercise.defaultRepsOrDuration.filter { it.isDigit() }.toIntOrNull() ?: 10
+                    reps = if (exercise.mode == ExerciseMode.Reps) defaultRepetitionTarget(exercise.defaultRepsOrDuration) ?: 10 else null
                 )
             }
             // Load previous performance for this exercise

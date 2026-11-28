@@ -2,6 +2,7 @@ package com.sprint.health
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.After
@@ -145,23 +146,22 @@ class Phase3B3ScreenshotsTest {
 
             // Type name
             compose.onNodeWithText("e.g. Upper Body Strength, Legs & Core").performTextInput("Hypertrophy Push")
+            closeSoftKeyboard()
             compose.waitForIdle()
             // Select muscle chip
             compose.onNodeWithText("Chest").performClick()
             compose.waitForIdle()
             // Add exercise to routine
-            compose.onNodeWithText("Add exercise").performClick()
+            compose.onNodeWithText("Add exercise").performScrollTo().performClick()
             compose.waitForIdle()
-            val routineBench = compose.onAllNodesWithText("Barbell bench press", substring = true)
-            if (routineBench.fetchSemanticsNodes().isNotEmpty()) {
-                routineBench[0].performClick()
-                compose.waitForIdle()
-            }
+            compose.onNodeWithText("Barbell bench press").performClick()
+            compose.onNodeWithText("1. Barbell bench press").assertExists()
             capture("06-custom-routine-creation")
 
             // Save custom routine
             compose.onNodeWithText("Save routine").performClick()
             compose.waitForIdle()
+            compose.onNodeWithContentDescription("Training").assertIsDisplayed()
         }
 
         // 7. Saved Custom Routines Tab & Routine Editing

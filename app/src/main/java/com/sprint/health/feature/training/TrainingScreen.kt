@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sprint.health.R
@@ -100,46 +101,20 @@ fun TrainingScreen(
                     horizontalArrangement = Arrangement.spacedBy(space.space8)
                 ) {
                     // Circular Floating Glass Workout History Button
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(colors.surface)
-                            .border(1.dp, colors.divider, CircleShape)
-                            .clickable(
-                                role = Role.Button,
-                                onClickLabel = stringResource(R.string.sprint_ui_workout_history_4c8473),
-                                onClick = onNavigateToHistory
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        SprintIcon(
-                            icon = R.drawable.sprint_time,
-                            tint = colors.textPrimary,
-                            size = 20.dp
-                        )
-                    }
+                    com.sprint.health.ui.components.SprintIconButton(
+                icon = R.drawable.sprint_time,
+                label = stringResource(R.string.sprint_ui_workout_history_4c8473),
+                onClick = onNavigateToHistory,
+                filled = true
+            )
 
                     // Circular Floating Glass Profile Button
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(colors.surface)
-                            .border(1.dp, colors.divider, CircleShape)
-                            .clickable(
-                                role = Role.Button,
-                                onClickLabel = stringResource(R.string.sprint_ui_profile_and_settings_9b3d12),
-                                onClick = onProfileClick
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        SprintIcon(
-                            icon = R.drawable.sprint_profile,
-                            tint = colors.textPrimary,
-                            size = 20.dp
-                        )
-                    }
+                    com.sprint.health.ui.components.SprintIconButton(
+                icon = R.drawable.sprint_profile,
+                label = stringResource(R.string.sprint_ui_profile_and_settings_9b3d12),
+                onClick = onProfileClick,
+                filled = true
+            )
                 }
             }
         }
@@ -188,8 +163,10 @@ fun TrainingScreen(
                                 color = colors.textPrimary
                             )
                             val completedCount = activePersistent.exercises.sumOf { ex -> ex.sets.count { it.isCompleted } }
+                            // Same accounting as the workout HUD: persisted time plus the running interval.
+                            val liveElapsed = activeLegacy?.elapsedSeconds ?: activePersistent.liveElapsedSeconds(System.currentTimeMillis())
                             Text(
-                                "${activePersistent.elapsedSeconds / 60}m ${activePersistent.elapsedSeconds % 60}s · ${pluralStringResource(R.plurals.sprint_exercises, activePersistent.exercises.size, activePersistent.exercises.size)} · ${pluralStringResource(R.plurals.sprint_completed_sets, completedCount, completedCount)}",
+                                "${liveElapsed / 60}m ${liveElapsed % 60}s · ${pluralStringResource(R.plurals.sprint_exercises, activePersistent.exercises.size, activePersistent.exercises.size)} · ${pluralStringResource(R.plurals.sprint_completed_sets, completedCount, completedCount)}",
                                 style = SprintTheme.typography.body,
                                 color = colors.textSecondary
                             )
@@ -294,10 +271,7 @@ fun TrainingScreen(
 
         // Quick Actions Row (Start Quick Workout & Create Routine)
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(space.space12)
-            ) {
+            val quick: @Composable (Modifier) -> Unit = { m ->
                 SprintSecondaryButton(
                     label = stringResource(R.string.sprint_ui_quick_workout_5d6314),
                     icon = R.drawable.sprint_play,
@@ -305,14 +279,33 @@ fun TrainingScreen(
                         viewModel.startEmptyWorkout("Quick Workout")
                         onStartEmptyWorkout()
                     },
-                    modifier = Modifier.weight(1f)
+                    modifier = m
                 )
+            }
+            val create: @Composable (Modifier) -> Unit = { m ->
                 SprintSecondaryButton(
                     label = stringResource(R.string.sprint_ui_create_routine_338b31),
                     icon = R.drawable.sprint_plus,
                     onClick = onCreateRoutine,
-                    modifier = Modifier.weight(1f)
+                    modifier = m
                 )
+            }
+            // Side by side at normal sizes; stacked when enlarged text would break labels mid-word.
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f || maxWidth < 300.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(space.space8)) {
+                        quick(Modifier.fillMaxWidth())
+                        create(Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(space.space12)
+                    ) {
+                        quick(Modifier.weight(1f))
+                        create(Modifier.weight(1f))
+                    }
+                }
             }
         }
 
@@ -671,33 +664,24 @@ private fun ExerciseRowCard(
                     contentAlignment = Alignment.Center
                 ) {
                     SprintIcon(
-                        icon = R.drawable.sprint_training,
+                        icon = exerciseSymbol(exercise),
                         tint = colors.brandAccent,
                         size = 18.dp
                     )
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(space.space4)) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(space.space4),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = exercise.primaryMuscle.displayName,
-                            style = SprintTheme.typography.badge,
-                            color = colors.textActionAccent
-                        )
-                        Text(
-                            text = "·",
-                            style = SprintTheme.typography.caption,
-                            color = colors.textSecondary
-                        )
-                        Text(
-                            text = exercise.difficulty.displayName,
-                            style = SprintTheme.typography.caption,
-                            color = colors.textSecondary
-                        )
-                    }
+                    // One text run: the meta line wraps between words, never inside "Intermediate".
+                    val badge = SprintTheme.typography.badge
+                    Text(
+                        text = androidx.compose.ui.text.buildAnnotatedString {
+                            withStyle(badge.toSpanStyle().copy(color = colors.textActionAccent)) { append(exercise.primaryMuscle.displayName) }
+                            append(" · ")
+                            append(exercise.difficulty.displayName)
+                        },
+                        style = SprintTheme.typography.caption,
+                        color = colors.textSecondary
+                    )
                     Text(
                         text = exercise.name,
                         style = SprintTheme.typography.componentTitle,

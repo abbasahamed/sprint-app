@@ -903,7 +903,7 @@ fun ActivitySourceStepContent(
 
             // Phone Sensor Card
             SprintSourceOptionCard(
-                title = "Sprint Phone Recording",
+                title = "Sprint phone recording",
                 subtitle = stringResource(R.string.sprint_record_later),
                 badge = stringResource(R.string.sprint_on_device),
                 isSelected = uiState.selectedSource == "PHONE_RECORDING",
@@ -1112,7 +1112,7 @@ fun ReviewStepContent(
         ) {
             val sourceText = when (uiState.selectedSource) {
                 "HEALTH_CONNECT" -> "Health Connect"
-                "PHONE_RECORDING" -> "Sprint Phone Recording"
+                "PHONE_RECORDING" -> "Sprint phone recording"
                 else -> "Set up later in Data sources"
             }
             ReviewRow(label = "Selected Source", value = sourceText)

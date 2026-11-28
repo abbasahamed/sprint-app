@@ -39,7 +39,12 @@ fun HealthOwnershipControls(
     onDisconnect: (DeviceHealthProvider, Boolean) -> Unit,
     onRetryStop: (Boolean) -> Unit,
     onDiscardLegacy: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /**
+     * Opens the provider's existing Android permission flow. The caller re-checks Sprint
+     * ownership before launching it; this control never grants ownership by itself.
+     */
+    onRequestPermission: ((DeviceHealthProvider) -> Unit)? = null
 ) {
     var dialogData by remember { mutableStateOf<ConsentDialogState?>(null) }
     val context = LocalContext.current
@@ -53,7 +58,7 @@ fun HealthOwnershipControls(
         DeviceHealthProvider.entries.forEach { provider ->
             val state = states[provider] ?: HealthOwnershipState.AuthorizationRequired
             val isHc = provider == DeviceHealthProvider.HealthConnect
-            val providerName = if (isHc) "Health Connect" else "Sprint Phone Recording"
+            val providerName = if (isHc) "Health Connect" else "Sprint phone recording"
             val providerSubtitle = if (isHc) {
                 "System health provider · Reads steps, sleep, distance, and calories"
             } else {
@@ -191,6 +196,12 @@ fun HealthOwnershipControls(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalArrangement = Arrangement.spacedBy(spacing.space8)
                             ) {
+                                if (state == HealthOwnershipState.PermissionMissing && onRequestPermission != null) {
+                                    SprintPrimaryButton(
+                                        label = permissionRecoveryLabel(provider),
+                                        onClick = { onRequestPermission(provider) }
+                                    )
+                                }
                                 SprintSecondaryButton(
                                     label = stringResource(R.string.sprint_ui_disconnect_this_source_d19075),
                                     onClick = { onDisconnect(provider, false) }
@@ -392,6 +403,12 @@ fun ownershipDescription(state: HealthOwnershipState, context: Context): String 
         if (state.historical) R.string.sprint_source_authorized_historical else R.string.sprint_source_authorized_new,
         formatInstant(state.since)
     )
+}
+
+/** Action label for restoring a missing Android permission on an authorized source. */
+internal fun permissionRecoveryLabel(provider: DeviceHealthProvider): String = when (provider) {
+    DeviceHealthProvider.PhoneRecording -> "Allow physical activity access"
+    DeviceHealthProvider.HealthConnect -> "Grant Health Connect access"
 }
 
 private data class ConsentDialogState(

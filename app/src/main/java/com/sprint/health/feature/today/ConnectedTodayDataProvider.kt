@@ -4,6 +4,8 @@ import com.sprint.health.data.health.HealthConnectMeasurementsRepository
 import com.sprint.health.data.health.StepHistoryRepository
 import com.sprint.health.data.health.StepAccess
 import com.sprint.health.data.health.StepMeasurement
+import com.sprint.health.data.health.StepSourceCoordinator
+import com.sprint.health.feature.health.stepSourceAttribution
 import com.sprint.health.data.repository.DEFAULT_HYDRATION_GOAL_ML
 import com.sprint.health.data.repository.DEFAULT_STEP_GOAL
 import com.sprint.health.data.repository.HydrationRepository
@@ -57,10 +59,13 @@ class ConnectedTodayDataProvider(
         val sleepDisplay = healthHistory?.sleep(date) ?: SprintMetricDisplay.Unavailable.Missing
         val sleepSession = healthHistory?.days?.get(date)?.sleep
 
+        val mode = (repository as? StepSourceCoordinator)?.mode?.value
         return TodayMeasurements(
             steps = (measurement as? StepMeasurement.Recorded)?.count,
             stepState = display,
             goal = DefaultStepGoal,
+            stepSource = stepSourceAttribution(mode, measurement),
+            stepCoverageMayBeLimited = (measurement as? StepMeasurement.Recorded)?.coverageMayBeLimited == true,
             distance = distanceDisplay,
             energy = energyDisplay,
             activeTime = activeTimeDisplay,

@@ -92,11 +92,13 @@ fun SprintSecondaryCardButton(
                     size = 18.dp
                 )
             }
+            // Wraps by word as a last resort instead of silently clipping the label.
             Text(
                 text = label,
                 style = SprintTheme.typography.button,
                 color = if (enabled) colors.textPrimary else colors.disabledContent,
-                maxLines = 1
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.weight(1f, fill = false)
             )
         }
     }

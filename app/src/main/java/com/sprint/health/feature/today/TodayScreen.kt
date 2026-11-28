@@ -159,25 +159,12 @@ fun TodayScreen(
             }
 
             // Compact 40dp Circular Floating Glass Profile Button
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(colors.surface)
-                    .border(1.dp, colors.divider, CircleShape)
-                    .clickable(
-                        role = Role.Button,
-                        onClickLabel = "Profile and settings",
-                        onClick = { onNavigate("Profile") }
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                SprintIcon(
-                    icon = R.drawable.sprint_profile,
-                    tint = colors.textPrimary,
-                    size = 20.dp
-                )
-            }
+            com.sprint.health.ui.components.SprintIconButton(
+                icon = R.drawable.sprint_profile,
+                label = "Profile and settings",
+                onClick = { onNavigate("Profile") },
+                filled = true
+            )
         }
 
         // 2. Activity Hero Card (Atelier Minimalist Floating Glass Surface)

@@ -38,7 +38,7 @@
     <string name="sprint_ui_activity_data_source_9491b9" formatted="false">Activity data source</string>
     <string name="sprint_ui_activity_movement_fd94aa" formatted="false">Activity &amp; Movement</string>
     <string name="sprint_ui_add_1_hour_57f70d" formatted="false">Add 1 hour</string>
-    <string name="sprint_ui_add_exercise_0ca102" formatted="false">Add Exercise</string>
+    <string name="sprint_ui_add_exercise_0ca102" formatted="false">Add exercise</string>
     <string name="sprint_ui_add_exercise_3ca502" formatted="false">Add exercise</string>
     <string name="sprint_ui_add_exercises_to_structure_your_custom_t_1b3543" formatted="false">Add exercises to structure your custom training routine.</string>
     <string name="sprint_ui_add_set_395e7c" formatted="false">Add set</string>
@@ -105,10 +105,10 @@
     <string name="sprint_ui_daily_wellness_462715" formatted="false">Daily wellness</string>
     <string name="sprint_ui_danger_zone_963a65" formatted="false">Danger zone</string>
     <string name="sprint_ui_data_portability_export_a82637" formatted="false">Data portability &amp; export</string>
-    <string name="sprint_ui_data_protection_privacy_f52413" formatted="false">Data Protection &amp; Privacy</string>
+    <string name="sprint_ui_data_protection_privacy_f52413" formatted="false">Data protection &amp; privacy</string>
     <string name="sprint_ui_data_sources_dadd6a" formatted="false">Data sources</string>
-    <string name="sprint_ui_date_of_birth_133160" formatted="false">Date of Birth</string>
-    <string name="sprint_ui_date_of_birth_optional_68a5e2" formatted="false">Date of Birth (Optional)</string>
+    <string name="sprint_ui_date_of_birth_133160" formatted="false">Date of birth</string>
+    <string name="sprint_ui_date_of_birth_optional_68a5e2" formatted="false">Date of birth (optional)</string>
     <string name="sprint_ui_day_ce4d56" formatted="false">/ day</string>
     <string name="sprint_ui_days_5548ae" formatted="false">days</string>
     <string name="sprint_ui_dd_6e946b" formatted="false">DD</string>
@@ -117,12 +117,12 @@
     <string name="sprint_ui_default_recommended_athletic_target_is_2_c13b0e" formatted="false">Default recommended athletic target is 2,500 mL</string>
     <string name="sprint_ui_definition_data_honesty_b53e67" formatted="false">Definition &amp; Data Honesty</string>
     <string name="sprint_ui_delete_account_1753c2" formatted="false">Delete account</string>
-    <string name="sprint_ui_delete_account_ee1b9a" formatted="false">Delete Account</string>
-    <string name="sprint_ui_delete_everything_facfb8" formatted="false">Delete Everything</string>
+    <string name="sprint_ui_delete_account_ee1b9a" formatted="false">Delete account</string>
+    <string name="sprint_ui_delete_everything_facfb8" formatted="false">Delete everything</string>
     <string name="sprint_ui_delete_f6fdbe" formatted="false">Delete</string>
-    <string name="sprint_ui_delete_set_ec2675" formatted="false">Delete Set</string>
+    <string name="sprint_ui_delete_set_ec2675" formatted="false">Delete set</string>
     <string name="sprint_ui_delete_workout_6aa765" formatted="false">Delete workout</string>
-    <string name="sprint_ui_delete_workout_c488d1" formatted="false">Delete Workout?</string>
+    <string name="sprint_ui_delete_workout_c488d1" formatted="false">Delete workout?</string>
     <string name="sprint_ui_demo_e52c85" formatted="false">Demo</string>
     <string name="sprint_ui_description_optional_388de6" formatted="false">Description (optional)</string>
     <string name="sprint_ui_detailed_sleep_staging_rem_deep_light_re_61b74a" formatted="false">Detailed sleep staging (REM, deep, light) requires authorized optical wearable sensors. Phone accelerometer motion alone cannot clinically assess sleep architecture. Sprint displays recorded duration when authorized from connected health platforms.</string>
@@ -131,7 +131,7 @@
     <string name="sprint_ui_discard_workout_76e5bc" formatted="false">Discard workout</string>
     <string name="sprint_ui_disconnect_this_source_d19075" formatted="false">Disconnect this source</string>
     <string name="sprint_ui_dismiss_70afe9" formatted="false">Dismiss</string>
-    <string name="sprint_ui_display_name_8d6b34" formatted="false">Display Name</string>
+    <string name="sprint_ui_display_name_8d6b34" formatted="false">Display name</string>
     <string name="sprint_ui_display_unit_a6e011" formatted="false">Display unit</string>
     <string name="sprint_ui_distance_423208" formatted="false">Distance</string>
     <string name="sprint_ui_distance_data_will_appear_once_activity__9047cf" formatted="false">Distance data will appear once activity tracking is connected or recorded.</string>
@@ -166,16 +166,16 @@
     <string name="sprint_ui_enter_day_month_and_year_to_compute_athl_8b3a6c" formatted="false">Enter Day, Month, and Year to compute athletic age.</string>
     <string name="sprint_ui_enter_fluid_amount_in_milliliters_1_5_00_59f18f" formatted="false">Enter fluid amount in milliliters (1–5,000 mL)</string>
     <string name="sprint_ui_enter_your_email_address_and_we_ll_send__352ff3" formatted="false">Enter your email address and we\'ll send you recovery instructions to reset your password.</string>
-    <string name="sprint_ui_equipment_focus_863bf4" formatted="false">Equipment &amp; Focus</string>
-    <string name="sprint_ui_est_1rm_389b63" formatted="false">Est. 1rm</string>
+    <string name="sprint_ui_equipment_focus_863bf4" formatted="false">Equipment &amp; focus</string>
+    <string name="sprint_ui_est_1rm_389b63" formatted="false">Est. 1RM</string>
     <string name="sprint_ui_estimated_tonnage_volume_41e5d8" formatted="false">Estimated tonnage / volume</string>
     <string name="sprint_ui_estimated_volume_bc1b22" formatted="false">Estimated volume</string>
     <string name="sprint_ui_exercise_library_753d3f" formatted="false">Exercise library</string>
     <string name="sprint_ui_exercise_not_found_b6ff1b" formatted="false">Exercise not found</string>
     <string name="sprint_ui_exercises_4dc503" formatted="false">Exercises</string>
     <string name="sprint_ui_exercises_breakdown_tap_set_to_edit_381856" formatted="false">Exercises breakdown (tap set to edit)</string>
-    <string name="sprint_ui_export_athletic_archive_2c23ce" formatted="false">Export Athletic Archive</string>
-    <string name="sprint_ui_export_my_data_json_ecdd4a" formatted="false">Export My Data (JSON)</string>
+    <string name="sprint_ui_export_athletic_archive_2c23ce" formatted="false">Export your data</string>
+    <string name="sprint_ui_export_my_data_json_ecdd4a" formatted="false">Export data (JSON)</string>
     <string name="sprint_ui_finish_anyway_b3ab64" formatted="false">Finish Anyway</string>
     <string name="sprint_ui_finish_session_915a54" formatted="false">Finish Session</string>
     <string name="sprint_ui_finish_workout_d6664e" formatted="false">Finish workout</string>
@@ -232,7 +232,7 @@
     <string name="sprint_ui_measurement_history_8e6ffd" formatted="false">Measurement history</string>
     <string name="sprint_ui_measurement_time_58988c" formatted="false">Measurement time</string>
     <string name="sprint_ui_measurement_time_cannot_be_in_the_future_632593" formatted="false">Measurement time cannot be in the future (more than 5 min ahead)</string>
-    <string name="sprint_ui_measurement_units_60fe5c" formatted="false">Measurement Units</string>
+    <string name="sprint_ui_measurement_units_60fe5c" formatted="false">Measurement units</string>
     <string name="sprint_ui_measuring_physical_exertion_239e89" formatted="false">Measuring physical exertion</string>
     <string name="sprint_ui_metric_cm_kg_715d06" formatted="false">METRIC (cm, kg)</string>
     <string name="sprint_ui_min_b6c935" formatted="false">min</string>
@@ -274,7 +274,7 @@
     <string name="sprint_ui_password_must_be_at_least_8_characters_17ca64" formatted="false">Password must be at least 8 characters.</string>
     <string name="sprint_ui_passwords_do_not_match_f7c3cd" formatted="false">Passwords do not match.</string>
     <string name="sprint_ui_period_change_315f5c" formatted="false">Period change</string>
-    <string name="sprint_ui_permanently_delete_account_3f2e8e" formatted="false">Permanently Delete Account?</string>
+    <string name="sprint_ui_permanently_delete_account_3f2e8e" formatted="false">Permanently delete account?</string>
     <string name="sprint_ui_permanently_delete_your_account_its_clou_5f17b0" formatted="false">Permanently delete your account, its cloud records and its Sprint data on this device. Other accounts and external health records are not deleted.</string>
     <string name="sprint_ui_personal_details_58a927" formatted="false">Personal details</string>
     <string name="sprint_ui_personal_records_progression_8a285e" formatted="false">Personal records &amp; progression</string>
@@ -310,7 +310,7 @@
     <string name="sprint_ui_request_historical_coverage_39de03" formatted="false">Request historical coverage</string>
     <string name="sprint_ui_reset_link_sent_de078e" formatted="false">Reset Link Sent</string>
     <string name="sprint_ui_resolve_old_subscription_a316fd" formatted="false">Resolve old subscription</string>
-    <string name="sprint_ui_rest_interval_27693e" formatted="false">Rest Interval</string>
+    <string name="sprint_ui_rest_interval_27693e" formatted="false">Rest interval</string>
     <string name="sprint_ui_rest_s_94e22e" formatted="false">Rest (s)</string>
     <string name="sprint_ui_resume_b3bd0b" formatted="false">Resume</string>
     <string name="sprint_ui_retry_9f5cd8" formatted="false">Retry</string>
@@ -331,7 +331,7 @@
     <string name="sprint_ui_select_859822" formatted="false">Select</string>
     <string name="sprint_ui_select_exercise_cd75a4" formatted="false">Select Exercise</string>
     <string name="sprint_ui_select_what_you_want_to_achieve_with_spr_9047be" formatted="false">Select what you want to achieve with Sprint. You can select multiple goals and update them anytime in Profile.</string>
-    <string name="sprint_ui_selected_fitness_goals_0582e1" formatted="false">Selected Fitness Goals</string>
+    <string name="sprint_ui_selected_fitness_goals_0582e1" formatted="false">Fitness goals</string>
     <string name="sprint_ui_send_reset_link_987be4" formatted="false">Send Reset Link</string>
     <string name="sprint_ui_set_up_your_athlete_identity_your_date_o_84f786" formatted="false">Set up your athlete identity. Your date of birth is used to accurately compute biometrics and is never shared publicly.</string>
     <string name="sprint_ui_set_your_personal_benchmarks_these_targe_807157" formatted="false">Set your personal benchmarks. These targets drive your daily progress dials and weekly training summaries.</string>
@@ -340,9 +340,9 @@
     <string name="sprint_ui_setup_cdd7bb" formatted="false">Setup</string>
     <string name="sprint_ui_sign_in_ada2e9" formatted="false">Sign in</string>
     <string name="sprint_ui_sign_in_f8492c" formatted="false">Sign In</string>
-    <string name="sprint_ui_sign_in_or_register_a568bc" formatted="false">Sign In or Register</string>
+    <string name="sprint_ui_sign_in_or_register_a568bc" formatted="false">Sign in or register</string>
     <string name="sprint_ui_sign_in_to_the_account_that_connected_th_3cfcbf" formatted="false">Sign in to the account that connected this source to disconnect it first, or choose another source. Its name and history stay private.</string>
-    <string name="sprint_ui_sign_in_with_email_72c9a1" formatted="false">Sign in with Email</string>
+    <string name="sprint_ui_sign_in_with_email_72c9a1" formatted="false">Sign in with email</string>
     <string name="sprint_ui_sign_out_61fd08" formatted="false">Sign Out</string>
     <string name="sprint_ui_sign_out_of_sprint_26163d" formatted="false">Sign Out of Sprint?</string>
     <string name="sprint_ui_single_fluid_intake_volume_8c31dc" formatted="false">Single fluid intake volume</string>
@@ -363,7 +363,7 @@
     <string name="sprint_ui_start_phone_recording_2ff93f" formatted="false">Start phone recording</string>
     <string name="sprint_ui_start_workout_d1072d" formatted="false">Start Workout</string>
     <string name="sprint_ui_stay_active_default_4ffaa9" formatted="false">Stay Active (Default)</string>
-    <string name="sprint_ui_step_by_step_execution_5248b6" formatted="false">Step-by-Step Execution</string>
+    <string name="sprint_ui_step_by_step_execution_5248b6" formatted="false">Step-by-step execution</string>
     <string name="sprint_ui_step_source_bfecb9" formatted="false">Step source</string>
     <string name="sprint_ui_steps_657891" formatted="false">steps</string>
     <string name="sprint_ui_steps_cdde4f" formatted="false">Steps</string>
@@ -375,7 +375,7 @@
     <string name="sprint_ui_subtract_1_hour_89c095" formatted="false">Subtract 1 hour</string>
     <string name="sprint_ui_suggested_programming_6db1f0" formatted="false">Suggested Programming</string>
     <string name="sprint_ui_summary_analytics_a67dc0" formatted="false">Summary analytics</string>
-    <string name="sprint_ui_tap_add_exercise_below_to_add_exercises__00c7eb" formatted="false">Tap \'+ Add Exercise\' below to add exercises from the catalog.</string>
+    <string name="sprint_ui_tap_add_exercise_below_to_add_exercises__00c7eb" formatted="false">Choose Add exercise below to pick from the catalog.</string>
     <string name="sprint_ui_tap_to_rename_22d199" formatted="false">Tap to rename</string>
     <string name="sprint_ui_tap_to_return_to_today_6f5a4e" formatted="false">Tap to return to today</string>
     <string name="sprint_ui_target_applies_to_today_and_upcoming_dat_27f681" formatted="false">Target applies to today and upcoming dates</string>
@@ -426,7 +426,7 @@
     <string name="sprint_ui_weekly_recorded_exercise_duration_854b75" formatted="false">Weekly recorded exercise duration</string>
     <string name="sprint_ui_weekly_steps_a0165d" formatted="false">Weekly steps</string>
     <string name="sprint_ui_weekly_training_target_c9c0f4" formatted="false">Weekly training target</string>
-    <string name="sprint_ui_weekly_workout_target_001c51" formatted="false">Weekly Workout Target</string>
+    <string name="sprint_ui_weekly_workout_target_001c51" formatted="false">Weekly workout target</string>
     <string name="sprint_ui_weight_kg_d24983" formatted="false">Weight (kg)</string>
     <string name="sprint_ui_weight_trends_1a188f" formatted="false">Weight trends</string>
     <string name="sprint_ui_welcome_back_sign_in_to_your_sprint_acco_0e40e2" formatted="false">Sign in to your Sprint account.</string>
@@ -436,7 +436,7 @@
     <string name="sprint_ui_workout_details_2a7b12" formatted="false">Workout details</string>
     <string name="sprint_ui_workout_details_unavailable_this_record__e13e2b" formatted="false">Workout details unavailable. This record contains historical summary metadata only.</string>
     <string name="sprint_ui_workout_history_4c8473" formatted="false">Workout history</string>
-    <string name="sprint_ui_workout_history_7f1574" formatted="false">Workout History</string>
+    <string name="sprint_ui_workout_history_7f1574" formatted="false">Workout history</string>
     <string name="sprint_ui_workout_notes_e4574a" formatted="false">Workout Notes</string>
     <string name="sprint_ui_workout_notes_optional_0d6d82" formatted="false">Workout Notes (optional)</string>
     <string name="sprint_ui_workout_paused_da9680" formatted="false">Workout paused</string>

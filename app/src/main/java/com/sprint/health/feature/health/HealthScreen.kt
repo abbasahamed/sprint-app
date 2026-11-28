@@ -56,14 +56,15 @@ fun HealthScreen(
     val number = NumberFormat.getIntegerInstance(locale)
     val current = state.measurements
     val steps = current.steps
-    val stepStatus = when (val display = current.stepState) {
-        is SprintMetricDisplay.Unavailable -> stringResource(display.label)
-        is SprintMetricDisplay.Reading -> when (display.freshness) {
-            SprintMetricDisplay.Freshness.Current -> if (isDevelopment) current.goal?.let { "Daily goal ${number.format(it)}" } ?: "Daily goal unavailable" else "Today · Health Connect"
-            SprintMetricDisplay.Freshness.Refreshing -> "Refreshing steps"
-            SprintMetricDisplay.Freshness.Stale, SprintMetricDisplay.Freshness.SyncFailed -> "Previous Health Connect reading"
-        }
-    }
+    val display = current.stepState
+    // Attribution comes from the authoritative active source, never a hardcoded provider.
+    val stepStatus = healthStepStatusLabel(
+        display = display,
+        attribution = current.stepSource,
+        coverageMayBeLimited = current.stepCoverageMayBeLimited,
+        unavailableLabel = (display as? SprintMetricDisplay.Unavailable)?.let { stringResource(it.label) } ?: "",
+        developmentGoalLabel = if (isDevelopment) current.goal?.let { "Daily goal ${number.format(it)}" } ?: "Daily goal unavailable" else null
+    )
     val recordedDays = state.weekSteps.values.filterNotNull()
     val active = recordedDays.takeIf { it.isNotEmpty() }?.count { it > 0 }
     val missing = stringResource(R.string.sprint_no_records)
@@ -118,25 +119,12 @@ fun HealthScreen(
                 )
             }
             // 40dp Circular Floating Glass Profile Button
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(colors.surface)
-                    .border(1.dp, colors.divider, CircleShape)
-                    .clickable(
-                        role = Role.Button,
-                        onClickLabel = stringResource(R.string.sprint_ui_profile_and_settings_9b3d12),
-                        onClick = onProfileClick
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                SprintIcon(
-                    icon = R.drawable.sprint_profile,
-                    tint = colors.textPrimary,
-                    size = 20.dp
-                )
-            }
+            com.sprint.health.ui.components.SprintIconButton(
+                icon = R.drawable.sprint_profile,
+                label = stringResource(R.string.sprint_ui_profile_and_settings_9b3d12),
+                onClick = onProfileClick,
+                filled = true
+            )
         }
 
         // 2. Section A: Movement
@@ -158,7 +146,7 @@ fun HealthScreen(
                 title = "Distance",
                 metric = metricValue(current.distance),
                 unit = "km",
-                status = if (current.distance is SprintMetricDisplay.Reading) "Today · Recorded ground travel" else missing,
+                status = statusOf(current.distance, "Today · Recorded ground travel"),
                 icon = R.drawable.sprint_distance,
                 accent = colors.categoryActivity,
                 containerColor = colors.categoryActivityContainer,
@@ -169,7 +157,7 @@ fun HealthScreen(
                 title = "Active energy",
                 metric = metricValue(current.energy),
                 unit = "kcal",
-                status = if (current.energy is SprintMetricDisplay.Reading) "Today · Movement energy" else missing,
+                status = statusOf(current.energy, "Today · Movement energy"),
                 icon = R.drawable.sprint_energy,
                 accent = colors.categoryActivity,
                 containerColor = colors.categoryActivityContainer,
@@ -180,7 +168,7 @@ fun HealthScreen(
                 title = "Active time",
                 metric = metricValue(current.activeTime),
                 unit = "min",
-                status = if (current.activeTime is SprintMetricDisplay.Reading) "Today · Active movement" else missing,
+                status = statusOf(current.activeTime, "Today · Active movement"),
                 icon = R.drawable.sprint_time,
                 accent = colors.categoryActivity,
                 containerColor = colors.categoryActivityContainer,
@@ -207,7 +195,7 @@ fun HealthScreen(
                 title = "Sleep",
                 metric = metricValue(current.sleep),
                 unit = "",
-                status = if (current.sleep is SprintMetricDisplay.Reading) "Time asleep · Last night" else missing,
+                status = statusOf(current.sleep, "Time asleep · Last night"),
                 icon = R.drawable.sprint_sleep,
                 accent = colors.categorySleep,
                 containerColor = colors.categorySleepContainer,
@@ -239,7 +227,7 @@ fun HealthScreen(
                 title = "Weight",
                 metric = metricValue(current.weightState),
                 unit = if (current.weightState is SprintMetricDisplay.Reading) current.weightUnit.symbol else "",
-                status = if (current.weightState is SprintMetricDisplay.Reading) "Latest recorded weight" else missing,
+                status = statusOf(current.weightState, "Latest recorded weight"),
                 icon = R.drawable.sprint_weight,
                 accent = colors.categoryRecovery,
                 containerColor = colors.categoryRecoveryContainer,
@@ -250,6 +238,13 @@ fun HealthScreen(
 }
 
 private fun metricValue(state: SprintMetricDisplay) = (state as? SprintMetricDisplay.Reading)?.value ?: "—"
+
+/** A reading keeps its context; an unavailable metric names why (permission, unsupported, missing). */
+@Composable
+private fun statusOf(state: SprintMetricDisplay, readingContext: String): String = when (state) {
+    is SprintMetricDisplay.Reading -> readingContext
+    is SprintMetricDisplay.Unavailable -> stringResource(state.label)
+}
 
 /**
  * Floating Glass Health Metric Card with elevated circular plate and optional progress indicator.

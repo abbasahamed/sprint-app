@@ -398,7 +398,9 @@ fun ProfileScreen(
                     Text(
                         text = stringResource(R.string.sprint_ui_weekly_workout_target_001c51),
                         style = SprintTheme.typography.caption,
-                        color = colors.textSecondary
+                        color = colors.textSecondary,
+                        // The label yields width so the value never wraps character by character.
+                        modifier = Modifier.weight(1f, fill = false).padding(end = SprintTheme.spacing.space8)
                     )
                     val target = profile?.weeklyWorkoutTarget
                     val targetText = if (target != null && target > 0) "$target sessions/wk" else "No target"
@@ -406,7 +408,8 @@ fun ProfileScreen(
                         text = targetText,
                         style = SprintTheme.typography.caption,
                         fontWeight = FontWeight.SemiBold,
-                        color = colors.textActionAccent
+                        // Orange is reserved for actions and progress, not for an absent setting.
+                        color = if (target != null && target > 0) colors.textPrimary else colors.textSecondary
                     )
                 }
             }

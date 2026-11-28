@@ -95,11 +95,7 @@ fun HealthConnectionStatus(
                 }
             }
             measurement is StepMeasurement.Recorded -> {
-                val source = when (measurement.source) {
-                    StepSource.HealthConnect -> "Health Connect"
-                    StepSource.MultipleSources -> "Multiple Health Connect sources"
-                    StepSource.SprintPhone -> "Sprint phone recording"
-                }
+                val source = measurement.source.attribution().displayName
                 val updated = measurement.updatedAt.atZone(history.zone).format(formatter)
                 val freshness = when (measurement.freshness) {
                     StepMeasurement.Freshness.Current -> "Updated"
