@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-labelledby="title">
+  <title id="title">Sprint</title>
+  <rect width="108" height="108" rx="24" fill="#101010"/>
+  <path d="M 54,26 A 28,28 0 1,1 26,54" fill="none" stroke="#FF5938" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 46,62 L 62,46" fill="none" stroke="#FF5938" stroke-width="6" stroke-linecap="round"/>
+</svg>
