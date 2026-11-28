@@ -1,0 +1,26 @@
+<resources>
+    <string name="sprint_loading">Loading</string>
+    <string name="sprint_no_records">No records</string>
+    <string name="sprint_permission_required">Permission required</string>
+    <string name="sprint_permission_revoked">Permission revoked</string>
+    <string name="sprint_sync_failed">Sync failed; reading may be out of date</string>
+    <string name="sprint_unsupported">Unavailable on this device</string>
+    <string name="sprint_metric_error">Couldn’t load</string>
+    <string name="sprint_no_value">—</string>
+    <string name="sprint_refreshing">Refreshing</string>
+    <string name="sprint_stale">May be out of date</string>
+    <string name="sprint_hydration">Hydration</string>
+    <string name="sprint_goal">Goal %1$s %2$s</string>
+    <string name="sprint_today">Today</string>
+    <string name="sprint_home">Home</string>
+    <string name="sprint_health">Health</string>
+    <string name="sprint_training">Training</string>
+    <string name="sprint_trends">Trends</string>
+    <string name="sprint_previous_week">Previous week</string>
+    <string name="sprint_next_week">Next week</string>
+    <string name="sprint_week_range">%1$s – %2$s</string>
+    <string name="sprint_start_workout">Start workout</string>
+    <string name="sprint_workout_description">Walk, run or train.</string>
+    <string name="sprint_demo_badge">Demo</string>
+    <string name="sprint_activity_consistency">Activity consistency</string>
+</resources>

@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="sprint_ui_10_b1d578" formatted="false">10</string>
+    <string name="sprint_ui_150_ml_b146b0" formatted="false">+150 ml</string>
+    <string name="sprint_ui_165_0_ab4263" formatted="false">165.0</string>
+    <string name="sprint_ui_178_25293f" formatted="false">178</string>
+    <string name="sprint_ui_1_open_the_verification_email_in_your_in_5b77db" formatted="false">1. Open the verification email in your inbox.
+2. Tap the confirmation link to activate your account.
+3. Return to Sprint to begin your setup.</string>
+    <string name="sprint_ui_1h_e9c9f7" formatted="false">1h</string>
+    <string name="sprint_ui_250_ml_3331ae" formatted="false">+250 ml</string>
+    <string name="sprint_ui_500_ml_9452ec" formatted="false">+500 ml</string>
+    <string name="sprint_ui_5_ac3478" formatted="false">5</string>
+    <string name="sprint_ui_75_0_b0d6ff" formatted="false">75.0</string>
+    <string name="sprint_ui_8_00_am_89543e" formatted="false">8:00 am</string>
+    <string name="sprint_ui_8_00_pm_4e7e0b" formatted="false">8:00 pm</string>
+    <string name="sprint_ui_8h_00m_45907c" formatted="false">8h 00m</string>
+    <string name="sprint_ui__67fba2" formatted="false">×</string>
+    <string name="sprint_ui__ecf727" formatted="false">•</string>
+    <string name="sprint_ui_about_active_days_ce54a6" formatted="false">About active days</string>
+    <string name="sprint_ui_about_active_time_bbf959" formatted="false">About active time</string>
+    <string name="sprint_ui_about_distance_c1035a" formatted="false">About distance</string>
+    <string name="sprint_ui_about_hydration_6253e4" formatted="false">About hydration</string>
+    <string name="sprint_ui_about_weight_tracking_68f8bb" formatted="false">About weight tracking</string>
+    <string name="sprint_ui_acsm_standard_definition_7a74a4" formatted="false">ACSM Standard Definition</string>
+    <string name="sprint_ui_active_days_340f3c" formatted="false">Active days</string>
+    <string name="sprint_ui_active_energy_63a05d" formatted="false">Active energy</string>
+    <string name="sprint_ui_active_energy_measurements_will_appear_o_e85175" formatted="false">Active energy measurements will appear once movement is recorded by an activity source.</string>
+    <string name="sprint_ui_active_energy_measures_calories_expended_3b167a" formatted="false">Active energy measures calories expended strictly during locomotion and exercise above resting metabolic rate (1 MET). Sprint explicitly isolates active burn from baseline survival energy to prevent inflated calorie estimates.</string>
+    <string name="sprint_ui_active_step_source_f8b695" formatted="false">Active step source</string>
+    <string name="sprint_ui_active_time_accumulates_when_cadence_or__d131d5" formatted="false">Active time accumulates when cadence or speed reaches brisk aerobic intensity (typically ≥ 100 steps per minute) or during logged workout routines. Passive sedentary time is filtered out. Daily averages evaluate only recorded days.</string>
+    <string name="sprint_ui_active_time_e3be4b" formatted="false">Active time</string>
+    <string name="sprint_ui_active_time_will_accumulate_as_physical__6357b0" formatted="false">Active time will accumulate as physical movement is detected or workouts are tracked.</string>
+    <string name="sprint_ui_active_training_days_9239a6" formatted="false">Active training days</string>
+    <string name="sprint_ui_active_vs_basal_energy_e518d3" formatted="false">Active vs. Basal Energy</string>
+    <string name="sprint_ui_active_workout_in_progress_d92382" formatted="false">Active workout in progress</string>
+    <string name="sprint_ui_activity_81c0d9" formatted="false">Activity</string>
+    <string name="sprint_ui_activity_data_source_9491b9" formatted="false">Activity data source</string>
+    <string name="sprint_ui_activity_movement_fd94aa" formatted="false">Activity &amp; Movement</string>
+    <string name="sprint_ui_add_1_hour_57f70d" formatted="false">Add 1 hour</string>
+    <string name="sprint_ui_add_exercise_0ca102" formatted="false">Add Exercise</string>
+    <string name="sprint_ui_add_exercise_3ca502" formatted="false">Add exercise</string>
+    <string name="sprint_ui_add_exercises_to_structure_your_custom_t_1b3543" formatted="false">Add exercises to structure your custom training routine.</string>
+    <string name="sprint_ui_add_set_395e7c" formatted="false">Add set</string>
+    <string name="sprint_ui_adopt_data_c975ab" formatted="false">Adopt Data</string>
+    <string name="sprint_ui_adopt_local_fitness_data_485a45" formatted="false">Adopt Local Fitness Data?</string>
+    <string name="sprint_ui_aggregation_latest_measurement_of_each_d_61582f" formatted="false">Aggregation: latest measurement of each day · Discrete points only</string>
+    <string name="sprint_ui_already_have_an_account_e41e4c" formatted="false">Already have an account? </string>
+    <string name="sprint_ui_an_active_day_is_defined_as_any_calendar_d07e4d" formatted="false">An active day is defined as any calendar day with verified recorded movement greater than zero. A goal-achieved day requires reaching or exceeding the daily step goal. Unrecorded days are treated as missing data, not failed goals. Missing days do not dilute daily averages.</string>
+    <string name="sprint_ui_android_health_permissions_apply_across__de123a" formatted="false">Android health permissions apply across this device profile. Sprint enforces strict account authorization so device history is never automatically claimed or exposed to different accounts on this phone.</string>
+    <string name="sprint_ui_applies_to_today_and_future_step_trackin_afda49" formatted="false">Applies to today and future step tracking.</string>
+    <string name="sprint_ui_are_you_sure_this_action_cannot_be_undon_45b69d" formatted="false">Delete your Sprint account and the records it owns? This is irreversible. If cleanup is interrupted, Sprint will try to finish it when you reopen the app.</string>
+    <string name="sprint_ui_are_you_sure_you_want_to_discard_this_wo_621c45" formatted="false">Are you sure you want to discard this workout? All recorded sets will be permanently deleted.</string>
+    <string name="sprint_ui_athlete_example_com_ec4402" formatted="false">athlete@example.com</string>
+    <string name="sprint_ui_authorize_new_activity_f381e6" formatted="false">Authorize new activity</string>
+    <string name="sprint_ui_back_b52b36" formatted="false">Back</string>
+    <string name="sprint_ui_back_to_sign_in_c65048" formatted="false">Back to Sign In</string>
+    <string name="sprint_ui_back_to_training_2f277a" formatted="false">Back to Training</string>
+    <string name="sprint_ui_back_up_your_supported_fitness_records_a_a0b318" formatted="false">Back up your supported fitness records and restore them on another device. This includes your profile, step and hydration goals, water and weight entries, completed workouts with sets, and custom routines.</string>
+    <string name="sprint_ui_best_day_d62946" formatted="false">Best day</string>
+    <string name="sprint_ui_body_measurements_1f5494" formatted="false">Body measurements</string>
+    <string name="sprint_ui_body_weight_f0d2d4" formatted="false">Body weight</string>
+    <string name="sprint_ui_body_weight_fluctuates_daily_by_1_2_due__d3c655" formatted="false">Body weight fluctuates daily by 1–2% due to hydration levels, sodium intake, and glycogen storage. Sprint analyzes multi-week moving medians rather than day-to-day spikes to assess true athletic body composition.</string>
+    <string name="sprint_ui_body_weight_trends_946740" formatted="false">Body weight trends</string>
+    <string name="sprint_ui_build_your_own_structured_routines_with__584364" formatted="false">Build your own structured routines with specific sets, reps, and exercises.</string>
+    <string name="sprint_ui_calories_burned_strictly_through_movemen_587b8f" formatted="false">Calories burned strictly through movement · Excludes resting burn</string>
+    <string name="sprint_ui_cancel_77dfd2" formatted="false">Cancel</string>
+    <string name="sprint_ui_check_your_email_fab9f4" formatted="false">Check your email</string>
+    <string name="sprint_ui_choose_your_preferred_activity_source_se_5aa863" formatted="false">Choose your preferred activity source. Connect it separately in Data sources before Sprint can read activity. Selecting a preference does not grant access.</string>
+    <string name="sprint_ui_clinical_accuracy_hardware_c6c6c3" formatted="false">Clinical Accuracy &amp; Hardware</string>
+    <string name="sprint_ui_cloud_sync_d997d8" formatted="false">Cloud Sync</string>
+    <string name="sprint_ui_cloud_synchronization_fae334" formatted="false">Cloud synchronization</string>
+    <string name="sprint_ui_cm_4724b3" formatted="false">cm  </string>
+    <string name="sprint_ui_common_mistakes_to_avoid_920466" formatted="false">Common Mistakes to Avoid</string>
+    <string name="sprint_ui_compared_against_applicable_daily_goals_4e1e48" formatted="false">Compared against applicable daily goals</string>
+    <string name="sprint_ui_complete_set_ff79aa" formatted="false">Complete Set</string>
+    <string name="sprint_ui_completed_sessions_per_week_0c227a" formatted="false">Completed sessions per week</string>
+    <string name="sprint_ui_completed_sets_5094bc" formatted="false">Completed sets</string>
+    <string name="sprint_ui_configurable_daily_target_100_10_000_ml_f5e049" formatted="false">Configurable daily target (100–10,000 mL)</string>
+    <string name="sprint_ui_confirm_new_password_f85039" formatted="false">Confirm new password</string>
+    <string name="sprint_ui_confirm_password_4a7c56" formatted="false">Confirm password</string>
+    <string name="sprint_ui_connect_health_connect_f76ea3" formatted="false">Connect Health Connect</string>
+    <string name="sprint_ui_connect_your_activity_e38cb9" formatted="false">Connect your activity</string>
+    <string name="sprint_ui_continue_2e0262" formatted="false">Continue</string>
+    <string name="sprint_ui_continue_as_guest_4baa1b" formatted="false">Continue as guest</string>
+    <string name="sprint_ui_continue_with_google_ccc5b0" formatted="false">Continue with Google</string>
+    <string name="sprint_ui_create_a_secure_new_password_for_your_sp_a46603" formatted="false">Create a secure new password for your Sprint account.</string>
+    <string name="sprint_ui_create_account_aaf374" formatted="false">Create account</string>
+    <string name="sprint_ui_create_account_eff4fd" formatted="false">Create Account</string>
+    <string name="sprint_ui_create_one_7dbf3d" formatted="false">Create one</string>
+    <string name="sprint_ui_create_routine_338b31" formatted="false">Create routine</string>
+    <string name="sprint_ui_create_your_account_make_progress_your_o_d96f46" formatted="false">Create your account. Make progress your own.</string>
+    <string name="sprint_ui_current_body_weight_optional_fc4083" formatted="false">Current Body Weight (Optional)</string>
+    <string name="sprint_ui_custom_081ae3" formatted="false">Custom</string>
+    <string name="sprint_ui_daily_activity_230098" formatted="false">Daily activity</string>
+    <string name="sprint_ui_daily_avg_583dc4" formatted="false">Daily avg</string>
+    <string name="sprint_ui_daily_fluid_balance_b65d15" formatted="false">Daily fluid balance</string>
+    <string name="sprint_ui_daily_hydration_avg_897715" formatted="false">Daily hydration avg</string>
+    <string name="sprint_ui_daily_hydration_goal_3c39ae" formatted="false">Daily hydration goal</string>
+    <string name="sprint_ui_daily_hydration_target_93762a" formatted="false">Daily Hydration Target</string>
+    <string name="sprint_ui_daily_step_target_29c354" formatted="false">Daily Step Target</string>
+    <string name="sprint_ui_daily_steps_a4d246" formatted="false">Daily steps</string>
+    <string name="sprint_ui_daily_target_ml_b38268" formatted="false">Daily target (mL)</string>
+    <string name="sprint_ui_daily_weekly_targets_2d326f" formatted="false">Daily &amp; weekly targets</string>
+    <string name="sprint_ui_daily_wellness_462715" formatted="false">Daily wellness</string>
+    <string name="sprint_ui_danger_zone_963a65" formatted="false">Danger zone</string>
+    <string name="sprint_ui_data_portability_export_a82637" formatted="false">Data portability &amp; export</string>
+    <string name="sprint_ui_data_protection_privacy_f52413" formatted="false">Data Protection &amp; Privacy</string>
+    <string name="sprint_ui_data_sources_dadd6a" formatted="false">Data sources</string>
+    <string name="sprint_ui_date_of_birth_133160" formatted="false">Date of Birth</string>
+    <string name="sprint_ui_date_of_birth_optional_68a5e2" formatted="false">Date of Birth (Optional)</string>
+    <string name="sprint_ui_day_ce4d56" formatted="false">/ day</string>
+    <string name="sprint_ui_days_5548ae" formatted="false">days</string>
+    <string name="sprint_ui_dd_6e946b" formatted="false">DD</string>
+    <string name="sprint_ui_default_10_000_steps_139c1e" formatted="false">Default: 10,000 steps</string>
+    <string name="sprint_ui_default_2_500_ml_4f5a45" formatted="false">Default: 2,500 mL</string>
+    <string name="sprint_ui_default_recommended_athletic_target_is_2_c13b0e" formatted="false">Default recommended athletic target is 2,500 mL</string>
+    <string name="sprint_ui_definition_data_honesty_b53e67" formatted="false">Definition &amp; Data Honesty</string>
+    <string name="sprint_ui_delete_account_1753c2" formatted="false">Delete account</string>
+    <string name="sprint_ui_delete_account_ee1b9a" formatted="false">Delete Account</string>
+    <string name="sprint_ui_delete_everything_facfb8" formatted="false">Delete Everything</string>
+    <string name="sprint_ui_delete_f6fdbe" formatted="false">Delete</string>
+    <string name="sprint_ui_delete_set_ec2675" formatted="false">Delete Set</string>
+    <string name="sprint_ui_delete_workout_6aa765" formatted="false">Delete workout</string>
+    <string name="sprint_ui_delete_workout_c488d1" formatted="false">Delete Workout?</string>
+    <string name="sprint_ui_demo_e52c85" formatted="false">Demo</string>
+    <string name="sprint_ui_description_optional_388de6" formatted="false">Description (optional)</string>
+    <string name="sprint_ui_detailed_sleep_staging_rem_deep_light_re_61b74a" formatted="false">Detailed sleep staging (REM, deep, light) requires authorized optical wearable sensors. Phone accelerometer motion alone cannot clinically assess sleep architecture. Sprint displays recorded duration when authorized from connected health platforms.</string>
+    <string name="sprint_ui_discard_36fff6" formatted="false">Discard</string>
+    <string name="sprint_ui_discard_workout_5701d8" formatted="false">Discard workout?</string>
+    <string name="sprint_ui_discard_workout_76e5bc" formatted="false">Discard workout</string>
+    <string name="sprint_ui_disconnect_this_source_d19075" formatted="false">Disconnect this source</string>
+    <string name="sprint_ui_dismiss_70afe9" formatted="false">Dismiss</string>
+    <string name="sprint_ui_display_name_8d6b34" formatted="false">Display Name</string>
+    <string name="sprint_ui_display_unit_a6e011" formatted="false">Display unit</string>
+    <string name="sprint_ui_distance_423208" formatted="false">Distance</string>
+    <string name="sprint_ui_distance_data_will_appear_once_activity__9047cf" formatted="false">Distance data will appear once activity tracking is connected or recorded.</string>
+    <string name="sprint_ui_distance_measures_cumulative_ground_trav_03f2fe" formatted="false">Distance measures cumulative ground travel. When direct GPS tracking is inactive, distance is estimated using your anthropometric stride length calibrated to cadence. Daily averages evaluate only recorded days.</string>
+    <string name="sprint_ui_don_t_have_an_account_a080aa" formatted="false">Don\'t have an account? </string>
+    <string name="sprint_ui_done_e9b450" formatted="false">Done</string>
+    <string name="sprint_ui_download_a_portable_self_contained_json__8ab428" formatted="false">Download a portable, self-contained JSON archive containing all your biometrics, target goals, hydration logs, weight entries, and workouts.</string>
+    <string name="sprint_ui_duration_137000" formatted="false">Duration</string>
+    <string name="sprint_ui_duration_of_brisk_walking_running_and_ph_81b35d" formatted="false">Duration of brisk walking, running, and physical training</string>
+    <string name="sprint_ui_duration_seconds_09b44e" formatted="false">Duration (seconds)</string>
+    <string name="sprint_ui_e_g_10_000_a8e536" formatted="false">e.g. 10,000</string>
+    <string name="sprint_ui_e_g_2500_0c2d8b" formatted="false">e.g. 2500</string>
+    <string name="sprint_ui_e_g_250_898fdc" formatted="false">e.g. 250</string>
+    <string name="sprint_ui_e_g_alex_73ceb0" formatted="false">e.g. Alex</string>
+    <string name="sprint_ui_e_g_focus_on_progressive_overload_and_st_2e47b3" formatted="false">e.g. Focus on progressive overload and strict form</string>
+    <string name="sprint_ui_e_g_morning_weigh_in_post_run_58e97e" formatted="false">e.g. Morning weigh-in, post-run</string>
+    <string name="sprint_ui_e_g_upper_body_strength_legs_core_4817bc" formatted="false">e.g. Upper Body Strength, Legs &amp; Core</string>
+    <string name="sprint_ui_edit_530164" formatted="false">Edit</string>
+    <string name="sprint_ui_edit_daily_goal_f52099" formatted="false">Edit daily goal</string>
+    <string name="sprint_ui_edit_goal_2a9e72" formatted="false">Edit goal</string>
+    <string name="sprint_ui_edit_workout_notes_c25d63" formatted="false">Edit Workout Notes</string>
+    <string name="sprint_ui_edit_workout_title_6f7115" formatted="false">Edit Workout Title</string>
+    <string name="sprint_ui_elapsed_time_5c5017" formatted="false">Elapsed time</string>
+    <string name="sprint_ui_email_address_c94d31" formatted="false">Email address</string>
+    <string name="sprint_ui_enable_cloud_synchronization_8ce06f" formatted="false">Enable Cloud Synchronization?</string>
+    <string name="sprint_ui_enable_sprint_phone_recording_below_to_s_9827a1" formatted="false">Enable Sprint phone recording below to switch sources.</string>
+    <string name="sprint_ui_enable_sync_915915" formatted="false">Enable Sync</string>
+    <string name="sprint_ui_enter_a_positive_whole_number_1_100_000_82b26f" formatted="false">Enter a positive whole number (1–100,000)</string>
+    <string name="sprint_ui_enter_a_target_between_100_and_10_000_ml_466373" formatted="false">Enter a target between 100 and 10,000 mL</string>
+    <string name="sprint_ui_enter_a_valid_email_address_2e09ed" formatted="false">Enter a valid email address.</string>
+    <string name="sprint_ui_enter_a_volume_between_1_and_5_000_ml_75c70f" formatted="false">Enter a volume between 1 and 5,000 mL</string>
+    <string name="sprint_ui_enter_day_month_and_year_to_compute_athl_8b3a6c" formatted="false">Enter Day, Month, and Year to compute athletic age.</string>
+    <string name="sprint_ui_enter_fluid_amount_in_milliliters_1_5_00_59f18f" formatted="false">Enter fluid amount in milliliters (1–5,000 mL)</string>
+    <string name="sprint_ui_enter_your_email_address_and_we_ll_send__352ff3" formatted="false">Enter your email address and we\'ll send you recovery instructions to reset your password.</string>
+    <string name="sprint_ui_equipment_focus_863bf4" formatted="false">Equipment &amp; Focus</string>
+    <string name="sprint_ui_est_1rm_389b63" formatted="false">Est. 1rm</string>
+    <string name="sprint_ui_estimated_tonnage_volume_41e5d8" formatted="false">Estimated tonnage / volume</string>
+    <string name="sprint_ui_estimated_volume_bc1b22" formatted="false">Estimated volume</string>
+    <string name="sprint_ui_exercise_library_753d3f" formatted="false">Exercise library</string>
+    <string name="sprint_ui_exercise_not_found_b6ff1b" formatted="false">Exercise not found</string>
+    <string name="sprint_ui_exercises_4dc503" formatted="false">Exercises</string>
+    <string name="sprint_ui_exercises_breakdown_tap_set_to_edit_381856" formatted="false">Exercises breakdown (tap set to edit)</string>
+    <string name="sprint_ui_export_athletic_archive_2c23ce" formatted="false">Export Athletic Archive</string>
+    <string name="sprint_ui_export_my_data_json_ecdd4a" formatted="false">Export My Data (JSON)</string>
+    <string name="sprint_ui_finish_anyway_b3ab64" formatted="false">Finish Anyway</string>
+    <string name="sprint_ui_finish_session_915a54" formatted="false">Finish Session</string>
+    <string name="sprint_ui_finish_workout_d6664e" formatted="false">Finish workout</string>
+    <string name="sprint_ui_finished_workouts_will_appear_here_with__3d6f97" formatted="false">Finished workouts will appear here with complete volume, exercise breakdown, and progression details.</string>
+    <string name="sprint_ui_fitness_goals_6419d3" formatted="false">Fitness goals</string>
+    <string name="sprint_ui_fitness_goals_targets_4c13ca" formatted="false">Fitness goals &amp; targets</string>
+    <string name="sprint_ui_forgot_password_4c29f7" formatted="false">Forgot password?</string>
+    <string name="sprint_ui_ft_b6b5e9" formatted="false">ft  </string>
+    <string name="sprint_ui_general_recommendation_adjust_volume_and_0271b8" formatted="false">General recommendation. Adjust volume and resistance based on your personal capabilities.</string>
+    <string name="sprint_ui_goal_reached_be1f2f" formatted="false">Goal reached</string>
+    <string name="sprint_ui_goal_unavailable_c59473" formatted="false">Goal unavailable</string>
+    <string name="sprint_ui_goals_achieved_bcc620" formatted="false">Goals achieved</string>
+    <string name="sprint_ui_goals_reached_294872" formatted="false">Goals reached</string>
+    <string name="sprint_ui_grant_health_access_4d29d7" formatted="false">Grant health access</string>
+    <string name="sprint_ui_health_3703cd" formatted="false">Health</string>
+    <string name="sprint_ui_health_connect_be6bca" formatted="false">Health Connect</string>
+    <string name="sprint_ui_health_connect_history_phone_step_record_c75ac1" formatted="false">Health Connect history, phone step recordings, health permissions and active workouts stay on this device. Sync is optional and starts when you choose Sync now.</string>
+    <string name="sprint_ui_health_connect_privacy_cfe189" formatted="false">Health Connect privacy</string>
+    <string name="sprint_ui_health_highlights_8bc94c" formatted="false">Health highlights</string>
+    <string name="sprint_ui_heaviest_4bc8aa" formatted="false">Heaviest</string>
+    <string name="sprint_ui_heaviest_weight_logged_per_session_46de6f" formatted="false">Heaviest weight logged per session</string>
+    <string name="sprint_ui_height_3f608b" formatted="false">Height</string>
+    <string name="sprint_ui_height_optional_6c7701" formatted="false">Height (Optional)</string>
+    <string name="sprint_ui_how_did_this_session_feel_energy_recover_005f24" formatted="false">How did this session feel? Energy, recovery, cues…</string>
+    <string name="sprint_ui_how_distance_is_calculated_144f72" formatted="false">How distance is calculated</string>
+    <string name="sprint_ui_how_sprint_greets_you_on_your_daily_dash_5d18e2" formatted="false">How Sprint greets you on your daily dashboard.</string>
+    <string name="sprint_ui_hydration_bdfb04" formatted="false">Hydration</string>
+    <string name="sprint_ui_hydration_logs_will_appear_as_water_inta_1330c7" formatted="false">Hydration logs will appear as water intake is recorded.</string>
+    <string name="sprint_ui_imperial_ft_in_lbs_b259fd" formatted="false">IMPERIAL (ft/in, lbs)</string>
+    <string name="sprint_ui_in_e13d41" formatted="false">in  </string>
+    <string name="sprint_ui_install_health_connect_be2676" formatted="false">Install Health Connect</string>
+    <string name="sprint_ui_integrations_sensors_1877eb" formatted="false">Integrations &amp; sensors</string>
+    <string name="sprint_ui_kcal_72037b" formatted="false">kcal</string>
+    <string name="sprint_ui_keep_training_125222" formatted="false">Keep Training</string>
+    <string name="sprint_ui_key_technique_cues_16140d" formatted="false">Key Technique Cues</string>
+    <string name="sprint_ui_kg_0ca560" formatted="false">kg  </string>
+    <string name="sprint_ui_km_08ec69" formatted="false">km</string>
+    <string name="sprint_ui_latest_recorded_weight_79fcf4" formatted="false">Latest recorded weight</string>
+    <string name="sprint_ui_latest_weight_713209" formatted="false">Latest weight</string>
+    <string name="sprint_ui_lbs_e5a5a9" formatted="false">lbs  </string>
+    <string name="sprint_ui_legacy_data_adoption_149b0a" formatted="false">Legacy data adoption</string>
+    <string name="sprint_ui_limited_history_077a02" formatted="false">Limited history</string>
+    <string name="sprint_ui_local_fitness_records_found_1a7438" formatted="false">Local Fitness Records Found</string>
+    <string name="sprint_ui_log_intake_bb1931" formatted="false">Log intake</string>
+    <string name="sprint_ui_log_water_intake_a2b430" formatted="false">Log water intake</string>
+    <string name="sprint_ui_log_weight_b0a847" formatted="false">Log weight</string>
+    <string name="sprint_ui_maintaining_optimal_hydration_supports_m_cc049f" formatted="false">Maintaining optimal hydration supports muscular endurance, joint lubrication, and cardiovascular function during athletic training. Log water intake in small regular amounts throughout the day.</string>
+    <string name="sprint_ui_manage_health_connect_sync_and_phone_sen_deea5f" formatted="false">Manage Health Connect sync and phone sensor recording.</string>
+    <string name="sprint_ui_manage_physical_activity_permission_1df912" formatted="false">Manage physical activity permission</string>
+    <string name="sprint_ui_manage_your_personal_details_goals_and_p_42f0cd" formatted="false">Manage your personal details, goals and preferences.</string>
+    <string name="sprint_ui_manually_log_your_body_weight_to_track_c_02d768" formatted="false">Manually log your body weight to track changes and body composition over time.</string>
+    <string name="sprint_ui_max_reps_95460e" formatted="false">Max reps</string>
+    <string name="sprint_ui_measurement_date_91a1ba" formatted="false">Measurement date</string>
+    <string name="sprint_ui_measurement_history_8e6ffd" formatted="false">Measurement history</string>
+    <string name="sprint_ui_measurement_time_58988c" formatted="false">Measurement time</string>
+    <string name="sprint_ui_measurement_time_cannot_be_in_the_future_632593" formatted="false">Measurement time cannot be in the future (more than 5 min ahead)</string>
+    <string name="sprint_ui_measurement_units_60fe5c" formatted="false">Measurement Units</string>
+    <string name="sprint_ui_measuring_physical_exertion_239e89" formatted="false">Measuring physical exertion</string>
+    <string name="sprint_ui_metric_cm_kg_715d06" formatted="false">METRIC (cm, kg)</string>
+    <string name="sprint_ui_min_b6c935" formatted="false">min</string>
+    <string name="sprint_ui_minimum_8_characters_77c666" formatted="false">Minimum 8 characters</string>
+    <string name="sprint_ui_missing_activity_history_56f75d" formatted="false">Missing activity history</string>
+    <string name="sprint_ui_mm_4a3a89" formatted="false">MM</string>
+    <string name="sprint_ui_movement_dc8127" formatted="false">Movement</string>
+    <string name="sprint_ui_movement_totals_c2d3eb" formatted="false">Movement totals</string>
+    <string name="sprint_ui_new_password_d850ee" formatted="false">New password</string>
+    <string name="sprint_ui_next_day_38f859" formatted="false">Next day</string>
+    <string name="sprint_ui_next_steps_3f170c" formatted="false">Next Steps</string>
+    <string name="sprint_ui_next_week_5a2076" formatted="false">Next week</string>
+    <string name="sprint_ui_no_active_energy_records_759ec1" formatted="false">No active energy records</string>
+    <string name="sprint_ui_no_active_time_records_593c2c" formatted="false">No active time records</string>
+    <string name="sprint_ui_no_active_workout_ceb618" formatted="false">No active workout</string>
+    <string name="sprint_ui_no_completed_workouts_in_this_period_off_2ed167" formatted="false">No completed workouts in this period · Offline session tracking</string>
+    <string name="sprint_ui_no_completed_workouts_yet_347ae2" formatted="false">No completed workouts yet</string>
+    <string name="sprint_ui_no_custom_routines_yet_64116e" formatted="false">No custom routines yet</string>
+    <string name="sprint_ui_no_distance_records_07dbfa" formatted="false">No distance records</string>
+    <string name="sprint_ui_no_exercises_added_yet_0356a3" formatted="false">No exercises added yet</string>
+    <string name="sprint_ui_no_hydration_recorded_for_this_date_dcf6d2" formatted="false">No hydration recorded for this date</string>
+    <string name="sprint_ui_no_hydration_records_e8d808" formatted="false">No hydration records</string>
+    <string name="sprint_ui_no_matching_exercises_8ba56d" formatted="false">No matching exercises</string>
+    <string name="sprint_ui_no_recorded_measurements_for_historical__e03dd8" formatted="false">No recorded measurements for historical chart</string>
+    <string name="sprint_ui_no_records_04dfe4" formatted="false">No records</string>
+    <string name="sprint_ui_no_sleep_records_c046d3" formatted="false">No sleep records</string>
+    <string name="sprint_ui_no_weight_logged_in_this_period_discrete_4fb530" formatted="false">No weight logged in this period · Discrete measurements only</string>
+    <string name="sprint_ui_no_weight_records_9644af" formatted="false">No weight records</string>
+    <string name="sprint_ui_no_workouts_logged_yet_with_this_exercis_f6a14f" formatted="false">No workouts logged yet with this exercise. Complete a workout session to begin tracking strength progression and personal records.</string>
+    <string name="sprint_ui_notes_704400" formatted="false">Notes</string>
+    <string name="sprint_ui_now_e3b820" formatted="false">Now</string>
+    <string name="sprint_ui_online_sign_in_is_unavailable_in_this_bu_664d84" formatted="false">Online sign-in is unavailable in this build. You can still use Sprint offline as a guest.</string>
+    <string name="sprint_ui_online_sign_in_unavailable_82e962" formatted="false">Online sign-in unavailable</string>
+    <string name="sprint_ui_only_this_source_supplies_activity_total_830cb1" formatted="false">Only this source supplies activity totals and history. Switching uses the selected source\'s own daily totals; overlapping steps are never added. Days can be partial.</string>
+    <string name="sprint_ui_open_health_connect_settings_d224cb" formatted="false">Open Health Connect settings</string>
+    <string name="sprint_ui_optional_measurements_help_calibrate_wor_3d9e38" formatted="false">Optional measurements help calibrate workout tonnage and energy expenditure. You can skip this step and enter them anytime.</string>
+    <string name="sprint_ui_optional_note_9873e5" formatted="false">Optional note</string>
+    <string name="sprint_ui_password_8be3c9" formatted="false">Password</string>
+    <string name="sprint_ui_password_must_be_at_least_8_characters_17ca64" formatted="false">Password must be at least 8 characters.</string>
+    <string name="sprint_ui_passwords_do_not_match_f7c3cd" formatted="false">Passwords do not match.</string>
+    <string name="sprint_ui_period_change_315f5c" formatted="false">Period change</string>
+    <string name="sprint_ui_permanently_delete_account_3f2e8e" formatted="false">Permanently Delete Account?</string>
+    <string name="sprint_ui_permanently_delete_your_account_its_clou_5f17b0" formatted="false">Permanently delete your account, its cloud records and its Sprint data on this device. Other accounts and external health records are not deleted.</string>
+    <string name="sprint_ui_personal_details_58a927" formatted="false">Personal details</string>
+    <string name="sprint_ui_personal_records_progression_8a285e" formatted="false">Personal records &amp; progression</string>
+    <string name="sprint_ui_phase_4_package_2_boundary_520711" formatted="false">Your account is ready</string>
+    <string name="sprint_ui_phone_sensor_recording_ee13a8" formatted="false">Phone sensor recording</string>
+    <string name="sprint_ui_phone_steps_are_saved_on_this_device_for_e16a32" formatted="false">Phone steps are saved on this device for this Sprint account.</string>
+    <string name="sprint_ui_positive_movement_bd11e9" formatted="false">Positive movement</string>
+    <string name="sprint_ui_previous_day_e2b6b0" formatted="false">Previous day</string>
+    <string name="sprint_ui_previous_week_c4970e" formatted="false">Previous week</string>
+    <string name="sprint_ui_privacy_account_isolation_a6dc88" formatted="false">Privacy &amp; account isolation</string>
+    <string name="sprint_ui_proceed_to_sprint_home_8b7eb2" formatted="false">Proceed to Sprint Home</string>
+    <string name="sprint_ui_profile_and_settings_9b3d12" formatted="false">Profile and settings</string>
+    <string name="sprint_ui_profile_ff4fc0" formatted="false">Profile</string>
+    <string name="sprint_ui_quick_workout_5d6314" formatted="false">Quick workout</string>
+    <string name="sprint_ui_range_a16c5b" formatted="false">Range</string>
+    <string name="sprint_ui_recent_workout_history_c86418" formatted="false">Recent workouts</string>
+    <string name="sprint_ui_recorded_avg_1b4146" formatted="false">Recorded avg</string>
+    <string name="sprint_ui_recorded_day_avg_03807e" formatted="false">Recorded-day avg</string>
+    <string name="sprint_ui_recorded_exercise_time_e2e1d7" formatted="false">Recorded exercise time</string>
+    <string name="sprint_ui_recorded_this_week_43df39" formatted="false">Recorded this week</string>
+    <string name="sprint_ui_recorded_via_activity_provider_level_gro_1d4922" formatted="false">Recorded via activity provider · Level ground estimation</string>
+    <string name="sprint_ui_recover_account_914e1e" formatted="false">Recover account</string>
+    <string name="sprint_ui_recovery_sleep_3bca93" formatted="false">Recovery &amp; sleep</string>
+    <string name="sprint_ui_refresh_sources_9f89cc" formatted="false">Refresh sources</string>
+    <string name="sprint_ui_refresh_steps_49119e" formatted="false">Refresh steps</string>
+    <string name="sprint_ui_release_ownership_binding_bcd9c5" formatted="false">Release ownership binding</string>
+    <string name="sprint_ui_remove_e96390" formatted="false">Remove</string>
+    <string name="sprint_ui_remove_exercise_4c5229" formatted="false">Remove exercise</string>
+    <string name="sprint_ui_rename_workout_8d1de5" formatted="false">Rename Workout</string>
+    <string name="sprint_ui_repeat_new_password_6e6c4f" formatted="false">Repeat new password</string>
+    <string name="sprint_ui_repeat_password_366c24" formatted="false">Repeat password</string>
+    <string name="sprint_ui_reps_702045" formatted="false">Reps</string>
+    <string name="sprint_ui_request_historical_coverage_39de03" formatted="false">Request historical coverage</string>
+    <string name="sprint_ui_reset_link_sent_de078e" formatted="false">Reset Link Sent</string>
+    <string name="sprint_ui_resolve_old_subscription_a316fd" formatted="false">Resolve old subscription</string>
+    <string name="sprint_ui_rest_interval_27693e" formatted="false">Rest Interval</string>
+    <string name="sprint_ui_rest_s_94e22e" formatted="false">Rest (s)</string>
+    <string name="sprint_ui_resume_b3bd0b" formatted="false">Resume</string>
+    <string name="sprint_ui_retry_9f5cd8" formatted="false">Retry</string>
+    <string name="sprint_ui_retry_saving_and_stopping_e32b58" formatted="false">Retry saving and stopping</string>
+    <string name="sprint_ui_retry_stopping_save_history_967e27" formatted="false">Retry stopping (save history)</string>
+    <string name="sprint_ui_review_complete_6ffced" formatted="false">Review &amp; complete</string>
+    <string name="sprint_ui_review_your_profile_settings_before_fina_89049d" formatted="false">Review your profile settings before finalizing your account. All settings can be edited at any time in Profile.</string>
+    <string name="sprint_ui_routine_name_aae86a" formatted="false">Routine Name</string>
+    <string name="sprint_ui_routine_not_found_c7bfc6" formatted="false">Routine not found</string>
+    <string name="sprint_ui_routine_overview_c6e40c" formatted="false">Routine Overview</string>
+    <string name="sprint_ui_safety_precautions_71a6c3" formatted="false">Safety Precautions</string>
+    <string name="sprint_ui_save_efc007" formatted="false">Save</string>
+    <string name="sprint_ui_save_goal_10dc22" formatted="false">Save goal</string>
+    <string name="sprint_ui_saved_as_your_initial_weigh_in_record_in_d2ebc3" formatted="false">Saved as your first weight entry.</string>
+    <string name="sprint_ui_saved_securely_to_offline_database_ff64af" formatted="false">Saved on this device.</string>
+    <string name="sprint_ui_search_catalog_d12871" formatted="false">Search catalog</string>
+    <string name="sprint_ui_search_exercises_19b5cc" formatted="false">Search exercises</string>
+    <string name="sprint_ui_select_859822" formatted="false">Select</string>
+    <string name="sprint_ui_select_exercise_cd75a4" formatted="false">Select Exercise</string>
+    <string name="sprint_ui_select_what_you_want_to_achieve_with_spr_9047be" formatted="false">Select what you want to achieve with Sprint. You can select multiple goals and update them anytime in Profile.</string>
+    <string name="sprint_ui_selected_fitness_goals_0582e1" formatted="false">Selected Fitness Goals</string>
+    <string name="sprint_ui_send_reset_link_987be4" formatted="false">Send Reset Link</string>
+    <string name="sprint_ui_set_up_your_athlete_identity_your_date_o_84f786" formatted="false">Set up your athlete identity. Your date of birth is used to accurately compute biometrics and is never shared publicly.</string>
+    <string name="sprint_ui_set_your_personal_benchmarks_these_targe_807157" formatted="false">Set your personal benchmarks. These targets drive your daily progress dials and weekly training summaries.</string>
+    <string name="sprint_ui_sets_2ab262" formatted="false">Sets</string>
+    <string name="sprint_ui_sets_completed_23bc15" formatted="false">Sets completed</string>
+    <string name="sprint_ui_setup_cdd7bb" formatted="false">Setup</string>
+    <string name="sprint_ui_sign_in_ada2e9" formatted="false">Sign in</string>
+    <string name="sprint_ui_sign_in_f8492c" formatted="false">Sign In</string>
+    <string name="sprint_ui_sign_in_or_register_a568bc" formatted="false">Sign In or Register</string>
+    <string name="sprint_ui_sign_in_to_the_account_that_connected_th_3cfcbf" formatted="false">Sign in to the account that connected this source to disconnect it first, or choose another source. Its name and history stay private.</string>
+    <string name="sprint_ui_sign_in_with_email_72c9a1" formatted="false">Sign in with Email</string>
+    <string name="sprint_ui_sign_out_61fd08" formatted="false">Sign Out</string>
+    <string name="sprint_ui_sign_out_of_sprint_26163d" formatted="false">Sign Out of Sprint?</string>
+    <string name="sprint_ui_single_fluid_intake_volume_8c31dc" formatted="false">Single fluid intake volume</string>
+    <string name="sprint_ui_single_measurement_408e93" formatted="false">Single measurement</string>
+    <string name="sprint_ui_skip_3da474" formatted="false">Skip</string>
+    <string name="sprint_ui_sleep_3cac34" formatted="false">Sleep</string>
+    <string name="sprint_ui_sleep_duration_will_appear_once_connecte_c38faa" formatted="false">Sleep duration will appear once connected to an authorized health tracker.</string>
+    <string name="sprint_ui_sleep_history_6a4c85" formatted="false">Sleep history</string>
+    <string name="sprint_ui_sleep_measurement_notice_dd7b0d" formatted="false">Sleep measurement notice</string>
+    <string name="sprint_ui_sleep_stages_52045a" formatted="false">Sleep stages</string>
+    <string name="sprint_ui_sleep_trends_b07436" formatted="false">Sleep trends</string>
+    <string name="sprint_ui_sprint_8ca154" formatted="false">Sprint</string>
+    <string name="sprint_ui_sprint_can_read_only_records_available_f_64091b" formatted="false">Sprint can read only records available from an authorized provider. Another fitness app may hold steps that it has not shared with Health Connect. Check that app\'s Health Connect sharing settings. A missing day is not a zero-step day.</string>
+    <string name="sprint_ui_sprint_phone_recording_131fe8" formatted="false">Sprint phone recording</string>
+    <string name="sprint_ui_sprint_v0_1_0_alpha_1_apache_license_2_0_fd2feb" formatted="false">Sprint v0.1.0-alpha.1 · Apache License 2.0</string>
+    <string name="sprint_ui_stage_breakdown_unavailable_083931" formatted="false">Stage breakdown unavailable</string>
+    <string name="sprint_ui_start_exercise_b0816f" formatted="false">Start Exercise</string>
+    <string name="sprint_ui_start_phone_recording_2ff93f" formatted="false">Start phone recording</string>
+    <string name="sprint_ui_start_workout_d1072d" formatted="false">Start Workout</string>
+    <string name="sprint_ui_stay_active_default_4ffaa9" formatted="false">Stay Active (Default)</string>
+    <string name="sprint_ui_step_by_step_execution_5248b6" formatted="false">Step-by-Step Execution</string>
+    <string name="sprint_ui_step_source_bfecb9" formatted="false">Step source</string>
+    <string name="sprint_ui_steps_657891" formatted="false">steps</string>
+    <string name="sprint_ui_steps_cdde4f" formatted="false">Steps</string>
+    <string name="sprint_ui_stop_recording_ee0d9d" formatted="false">Stop recording</string>
+    <string name="sprint_ui_stop_without_saving_remainder_7c624a" formatted="false">Stop without saving remainder</string>
+    <string name="sprint_ui_stop_without_saving_unsaved_steps_996e6e" formatted="false">Stop without saving unsaved steps</string>
+    <string name="sprint_ui_strength_progression_3af0bf" formatted="false">Strength Progression</string>
+    <string name="sprint_ui_strength_workouts_253dbb" formatted="false">Strength &amp; workouts</string>
+    <string name="sprint_ui_subtract_1_hour_89c095" formatted="false">Subtract 1 hour</string>
+    <string name="sprint_ui_suggested_programming_6db1f0" formatted="false">Suggested Programming</string>
+    <string name="sprint_ui_summary_analytics_a67dc0" formatted="false">Summary analytics</string>
+    <string name="sprint_ui_tap_add_exercise_below_to_add_exercises__00c7eb" formatted="false">Tap \'+ Add Exercise\' below to add exercises from the catalog.</string>
+    <string name="sprint_ui_tap_to_rename_22d199" formatted="false">Tap to rename</string>
+    <string name="sprint_ui_tap_to_return_to_today_6f5a4e" formatted="false">Tap to return to today</string>
+    <string name="sprint_ui_target_applies_to_today_and_upcoming_dat_27f681" formatted="false">Target applies to today and upcoming dates</string>
+    <string name="sprint_ui_target_duration_fb821c" formatted="false">Target duration</string>
+    <string name="sprint_ui_target_muscle_groups_50089d" formatted="false">Target Muscle Groups</string>
+    <string name="sprint_ui_target_reps_b17328" formatted="false">Target Reps</string>
+    <string name="sprint_ui_this_will_permanently_remove_this_comple_2c23d9" formatted="false">This will permanently remove this completed workout and recalculate volume and personal records.</string>
+    <string name="sprint_ui_time_asleep_231fbf" formatted="false">Time asleep</string>
+    <string name="sprint_ui_title_768e0c" formatted="false">Title</string>
+    <string name="sprint_ui_today_24345a" formatted="false">Today</string>
+    <string name="sprint_ui_today_s_active_energy_b3cd35" formatted="false">Today\'s active energy</string>
+    <string name="sprint_ui_today_s_active_time_c88247" formatted="false">Today\'s active time</string>
+    <string name="sprint_ui_today_s_distance_c8741e" formatted="false">Today\'s distance</string>
+    <string name="sprint_ui_today_s_log_de4f5a" formatted="false">Today\'s log</string>
+    <string name="sprint_ui_today_s_water_intake_9ec713" formatted="false">Today\'s water intake</string>
+    <string name="sprint_ui_total_active_082197" formatted="false">Total active</string>
+    <string name="sprint_ui_total_duration_03d44b" formatted="false">Total duration</string>
+    <string name="sprint_ui_total_duration_recorded_without_detailed_91fd96" formatted="false">Total duration recorded without detailed stage classification. Sleep staging requires authorized wearable sensors.</string>
+    <string name="sprint_ui_total_recorded_83714c" formatted="false">Total recorded</string>
+    <string name="sprint_ui_total_repetitions_d67cc9" formatted="false">Total repetitions</string>
+    <string name="sprint_ui_total_steps_a6cd4b" formatted="false">total steps</string>
+    <string name="sprint_ui_total_steps_dc801e" formatted="false">Total steps</string>
+    <string name="sprint_ui_total_volume_7d4a00" formatted="false">Total volume</string>
+    <string name="sprint_ui_train_smarter_move_more_e43823" formatted="false">Train smarter. Move more.</string>
+    <string name="sprint_ui_training_b6fe7f" formatted="false">Training</string>
+    <string name="sprint_ui_trends_716f3f" formatted="false">Trends</string>
+    <string name="sprint_ui_true_weight_trends_02bc8e" formatted="false">True weight trends</string>
+    <string name="sprint_ui_try_a_different_search_term_or_muscle_gr_382420" formatted="false">Try a different search term or muscle group filter.</string>
+    <string name="sprint_ui_uncompleted_sets_6d4110" formatted="false">Uncompleted sets</string>
+    <string name="sprint_ui_update_health_connect_beccab" formatted="false">Update Health Connect</string>
+    <string name="sprint_ui_update_password_61dcf3" formatted="false">Update Password</string>
+    <string name="sprint_ui_use_health_connect_ac2506" formatted="false">Use Health Connect</string>
+    <string name="sprint_ui_use_sprint_phone_recording_65665d" formatted="false">Use Sprint phone recording</string>
+    <string name="sprint_ui_view_week_trends_dc94c2" formatted="false">View Week Trends</string>
+    <string name="sprint_ui_volume_3b18e8" formatted="false">Volume</string>
+    <string name="sprint_ui_volume_ml_9648a3" formatted="false">Volume (mL)</string>
+    <string name="sprint_ui_warning_unsaved_steps_held_by_the_provid_e5b24a" formatted="false">Warning: Unsaved steps held by the provider may become inaccessible after stopping.</string>
+    <string name="sprint_ui_we_sent_a_confirmation_link_to_ab9b81" formatted="false">We sent a confirmation link to:</string>
+    <string name="sprint_ui_week_calendar_breakdown_a33306" formatted="false">Week calendar breakdown</string>
+    <string name="sprint_ui_weekly_active_days_9d8c07" formatted="false">Weekly active days</string>
+    <string name="sprint_ui_weekly_active_energy_b106f7" formatted="false">Weekly active energy</string>
+    <string name="sprint_ui_weekly_active_time_a25a3e" formatted="false">Weekly active time</string>
+    <string name="sprint_ui_weekly_activity_4ade10" formatted="false">Weekly activity</string>
+    <string name="sprint_ui_weekly_activity_a4854b" formatted="false">Weekly Activity</string>
+    <string name="sprint_ui_weekly_adherence_volume_e44d3b" formatted="false">Weekly adherence &amp; volume</string>
+    <string name="sprint_ui_weekly_distance_8fce27" formatted="false">Weekly distance</string>
+    <string name="sprint_ui_weekly_hydration_eb7f78" formatted="false">Weekly hydration</string>
+    <string name="sprint_ui_weekly_recorded_exercise_duration_854b75" formatted="false">Weekly recorded exercise duration</string>
+    <string name="sprint_ui_weekly_steps_a0165d" formatted="false">Weekly steps</string>
+    <string name="sprint_ui_weekly_training_target_c9c0f4" formatted="false">Weekly training target</string>
+    <string name="sprint_ui_weekly_workout_target_001c51" formatted="false">Weekly Workout Target</string>
+    <string name="sprint_ui_weight_kg_d24983" formatted="false">Weight (kg)</string>
+    <string name="sprint_ui_weight_trends_1a188f" formatted="false">Weight trends</string>
+    <string name="sprint_ui_welcome_back_sign_in_to_your_sprint_acco_0e40e2" formatted="false">Sign in to your Sprint account.</string>
+    <string name="sprint_ui_welcome_to_sprint_d15f7b" formatted="false">Welcome to sprint</string>
+    <string name="sprint_ui_with_recorded_activity_02d5c0" formatted="false">With recorded activity</string>
+    <string name="sprint_ui_workout_complete_f75ec4" formatted="false">Workout complete</string>
+    <string name="sprint_ui_workout_details_2a7b12" formatted="false">Workout details</string>
+    <string name="sprint_ui_workout_details_unavailable_this_record__e13e2b" formatted="false">Workout details unavailable. This record contains historical summary metadata only.</string>
+    <string name="sprint_ui_workout_history_4c8473" formatted="false">Workout history</string>
+    <string name="sprint_ui_workout_history_7f1574" formatted="false">Workout History</string>
+    <string name="sprint_ui_workout_notes_e4574a" formatted="false">Workout Notes</string>
+    <string name="sprint_ui_workout_notes_optional_0d6d82" formatted="false">Workout Notes (optional)</string>
+    <string name="sprint_ui_workout_paused_da9680" formatted="false">Workout paused</string>
+    <string name="sprint_ui_workout_routines_deff51" formatted="false">Workout routines</string>
+    <string name="sprint_ui_workout_title_6a3ba9" formatted="false">Workout Title</string>
+    <string name="sprint_ui_workout_trends_d4383b" formatted="false">Workout trends</string>
+    <string name="sprint_ui_workouts_completed_654c80" formatted="false">Workouts completed</string>
+    <string name="sprint_ui_yesterday_da2483" formatted="false">Yesterday</string>
+    <string name="sprint_ui_you_choose_what_to_connect_and_whether_t_9af415" formatted="false">You choose what to connect and whether to back up supported fitness records. Guest mode works offline.</string>
+    <string name="sprint_ui_you_still_have_uncompleted_sets_in_this__c4d1e7" formatted="false">You still have uncompleted sets in this workout. Incomplete sets will be omitted from the final summary. Finish anyway?</string>
+    <string name="sprint_ui_your_account_password_cbc711" formatted="false">Your account password</string>
+    <string name="sprint_ui_your_activity_workouts_and_goals_in_one__bd5bc4" formatted="false">Your activity, workouts and goals in one private place.</string>
+    <string name="sprint_ui_your_health_3171a7" formatted="false">Your health</string>
+    <string name="sprint_ui_your_isolated_database_will_remain_safel_a1e8f1" formatted="false">Your saved records stay on this device. Sign back in to this account to access them.</string>
+    <string name="sprint_ui_your_privacy_b6713c" formatted="false">Your privacy</string>
+    <string name="sprint_ui_your_records_stay_separate_from_other_sp_a82945" formatted="false">Your records stay separate from other Sprint accounts on this device. Cloud backup is optional and runs when you choose to sync.</string>
+    <string name="sprint_ui_your_sovereign_user_account_has_been_suc_54349b" formatted="false">Your account is ready. You can manage your preferences in Profile.</string>
+    <string name="sprint_ui_your_training_a1e9b4" formatted="false">Your training</string>
+    <string name="sprint_ui_yyyy_b7a43d" formatted="false">Yyyy</string>
+    <string name="sprint_not_specified">Not set</string>
+    <plurals name="sprint_profile_age">
+        <item quantity="one">%1$s · %2$d year</item>
+        <item quantity="other">%1$s · %2$d years</item>
+    </plurals>
+    <string name="sprint_account_private">Signed in · Your account records stay separate</string>
+    <string name="sprint_onboarding_progress">Step %1$d of %2$d</string>
+    <string name="sprint_set_complete">Complete set %1$d</string>
+    <!-- Set number is an ordinal identifier, not a quantity. -->
+    <string name="sprint_set_incomplete" tools:ignore="PluralsCandidate">Mark set %1$d incomplete</string>
+    <string name="sprint_set_label">Set %1$d</string>
+    <string name="sprint_previous_performance">Previous: %1$s</string>
+    <string name="sprint_effort">RPE %1$s</string>
+    <string name="sprint_effort_title">Perceived effort</string>
+    <string name="sprint_effort_explanation">Optional. Rate this set from 0 to 10. Leave it blank if you did not record effort.</string>
+    <string name="sprint_effort_error">Enter a number from 0 to 10, or leave it blank.</string>
+    <string name="sprint_repetitions">Reps</string>
+    <string name="sprint_effort_input">RPE (optional)</string>
+    <string name="sprint_source_account_unavailable" formatted="false">Sign in or choose guest mode before connecting an activity source.</string>
+    <string name="sprint_source_unsupported" formatted="false">This source is not supported on this device.</string>
+    <string name="sprint_source_provider_unavailable" formatted="false">This source is currently unavailable.</string>
+    <string name="sprint_source_permission_missing" formatted="false">Android permission is needed. It is separate from connecting this source to your Sprint account.</string>
+    <string name="sprint_source_authorization_required" formatted="false">Connect this source to your Sprint account before viewing its activity. Android permission alone does not connect it.</string>
+    <string name="sprint_source_transfer_required" formatted="false">This health source is connected to another Sprint account on this device. Sign in to that account to release the connection. Its history will not transfer.</string>
+    <string name="sprint_source_historical_authorization_required" formatted="false">Earlier activity needs a separate decision. History connected to another account cannot be reassigned.</string>
+    <string name="sprint_source_revoked" formatted="false">Disconnected. New activity is blocked; your previously saved records stay in this account.</string>
+    <string name="sprint_source_transition_pending" formatted="false">Recording is still stopping. Access stays blocked until it stops safely.</string>
+    <string name="sprint_source_migration_required" formatted="false">Earlier phone recording needs review. Its unsaved history will not be imported automatically.</string>
+    <string name="sprint_source_storage_failure" formatted="false">The connection could not be saved. Activity access is blocked. Try again.</string>
+    <string name="sprint_source_clock_uncertain" formatted="false">Your device time is earlier than this connection. Check the date and time before trying again.</string>
+    <string name="sprint_source_query_failure" formatted="false">Activity could not be loaded. No new measurement is available.</string>
+    <string name="sprint_source_partial_coverage" formatted="false">Only the activity you authorized is shown. Daily totals may be partial; missing activity is not zero.</string>
+    <string name="sprint_source_recording_active">Recording for this account since %1$s.</string>
+    <string name="sprint_source_authorized_historical">Recent history connected from %1$s.</string>
+    <string name="sprint_source_authorized_new">New activity connected from %1$s. Earlier history is excluded.</string>
+    <string name="sprint_health_consent_1">Connect %1$s</string>
+    <string name="sprint_health_consent_2">Connect %1$s for this Sprint account starting now?\n\n• Earlier device history is excluded.\n• Health data remains stored privately on this device.\n• Device health measurements cannot verify the physical identity of the person holding the phone.\n• Android system permission is requested separately if needed.</string>
+    <string name="sprint_health_consent_3" formatted="false">Release this connection</string>
+    <string name="sprint_health_consent_4" formatted="false">Release this connection? Your saved records remain private. Another Sprint account on this device can then connect this source for new activity.</string>
+    <string name="sprint_health_consent_5" formatted="false">Connect recent history</string>
+    <string name="sprint_health_consent_6" formatted="false">Authorize up to the last 30 days of existing device records from Health Connect?\n\n• Available because no other Sprint account has connected this source before.\n• Device history may belong to another person or previous user.\n• Only connect history that belongs to you. This confirmation cannot verify who generated it.\n• Existing Android system 30-day read limits still apply.</string>
+    <string name="sprint_health_consent_7" formatted="false">Release this connection</string>
+    <string name="sprint_health_consent_8" formatted="false">Release this account’s connection? Phone recording must finish stopping first.\n\n• Your previously saved records stay in this account.\n• Another Sprint account on this device will become eligible for new activity.\n• External Health Connect records are not deleted.</string>
+    <string name="sprint_health_consent_9" formatted="false">Discard unsaved recording?</string>
+    <string name="sprint_health_consent_10" formatted="false">Unsaved step counts held by Google Play services will become permanently inaccessible after unsubscribe.\n\nDiscard that unsaved remainder and stop recording? All previously saved account records are preserved.</string>
+    <string name="sprint_health_consent_11" formatted="false">Review earlier recording</string>
+    <string name="sprint_health_consent_12" formatted="false">An earlier installation left phone recording active. Its unsaved history cannot safely be assigned to this account.\n\nStop recording without importing that history? Your saved Sprint records will stay intact.</string>
+    <string name="sprint_health_consent_13" formatted="false">Historical authorized</string>
+    <string name="sprint_health_consent_14" formatted="false">Authorized</string>
+    <string name="sprint_health_consent_15" formatted="false">Recording active</string>
+    <string name="sprint_health_consent_16" formatted="false">Partial coverage</string>
+    <string name="sprint_health_consent_17" formatted="false">Authorization required</string>
+    <string name="sprint_health_consent_18" formatted="false">Permission required</string>
+    <string name="sprint_health_consent_19" formatted="false">Ownership conflict</string>
+    <string name="sprint_health_consent_20" formatted="false">Transition pending</string>
+    <string name="sprint_health_consent_21" formatted="false">Legacy setup required</string>
+    <string name="sprint_health_consent_22" formatted="false">Revoked</string>
+    <string name="sprint_health_consent_23" formatted="false">Unsupported</string>
+    <string name="sprint_health_consent_24" formatted="false">Unavailable</string>
+    <string name="sprint_health_consent_25" formatted="false">Error</string>
+    <string name="sprint_health_consent_26" formatted="false">Setup required</string>
+    <string name="sprint_water_added">Added %1$d mL water</string>
+    <string name="sprint_water_removed">Removed %1$d mL</string>
+    <string name="sprint_undo">Undo</string>
+    <string name="sprint_daily_progress">%1$d%% of daily goal</string>
+    <string name="sprint_show_password">Show password</string>
+    <string name="sprint_hide_password">Hide password</string>
+    <string name="sprint_move_up">Move up</string>
+    <string name="sprint_move_down">Move down</string>
+    <string name="sprint_dial_steps">%1$s steps.</string>
+    <string name="sprint_dial_goal_description"> Daily goal %1$s steps. %2$s percent complete.</string>
+    <string name="sprint_dial_exceeded"> Goal exceeded.</string>
+    <string name="sprint_dial_achieved"> Goal achieved.</string>
+    <string name="sprint_dial_goal_missing"> Daily goal unavailable.</string>
+    <string name="sprint_dial_unavailable">Steps unavailable. %1$s.</string>
+    <string name="sprint_dial_goal">Goal: %1$s</string>
+    <string name="sprint_exercise_position">Exercise %1$d of %2$d</string>
+    <string name="sprint_account_connection">Signed in · Private account records</string>
+    <string name="sprint_guest_connection">Guest · Saved on this device</string>
+    <string name="sprint_connect_later">Read steps, distance, active energy and sleep. Connect this source separately after setup.</string>
+    <string name="sprint_record_later">Record phone steps on this device. Start recording separately after setup; recordings stay local.</string>
+    <string name="sprint_on_device">On device</string>
+    <string name="sprint_recommended">Recommended</string>
+    <string name="sprint_edit_routine">Edit routine</string>
+    <string name="sprint_new_routine">Create routine</string>
+    <string name="sprint_update_routine">Update routine</string>
+    <string name="sprint_save_routine">Save routine</string>
+    <string name="sprint_welcome_back">Welcome back.</string>
+    <string name="sprint_curated">Curated</string>
+    <string name="sprint_my_routines">My routines (%1$d)</string>
+    <plurals name="sprint_exercises">
+        <item quantity="one">%d exercise</item>
+        <item quantity="other">%d exercises</item>
+    </plurals>
+    <plurals name="sprint_completed_sets">
+        <item quantity="one">%d set done</item>
+        <item quantity="other">%d sets done</item>
+    </plurals>
+    <string name="sprint_bodyweight">Bodyweight</string>
+    <string name="sprint_weight_not_recorded">Weight not recorded</string>
+    <string name="sprint_reps_not_recorded">Reps not recorded</string>
+    <plurals name="sprint_repetition_count">
+        <item quantity="one">%d rep</item>
+        <item quantity="other">%d reps</item>
+    </plurals>
+    <string name="sprint_recorded_meters">%1$d m recorded</string>
+    <plurals name="sprint_recorded_seconds">
+        <item quantity="one">%d second recorded</item>
+        <item quantity="other">%d seconds recorded</item>
+    </plurals>
+</resources>

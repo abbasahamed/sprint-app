@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sprint Athletic Dial Arc -->
+    <path
+        android:pathData="M 54,26 A 28,28 0 1,1 26,54"
+        android:strokeColor="#FF5938"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+    <!-- Dynamic Forward Slash -->
+    <path
+        android:pathData="M 46,62 L 62,46"
+        android:strokeColor="#FF5938"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+</vector>

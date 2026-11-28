@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:networkSecurityConfig="@xml/sprint_debug_network">
+        <activity android:name=".ConnectedTestActivity" android:windowSoftInputMode="adjustResize" android:exported="false" />
+        <activity android:name=".DemoActivity" android:windowSoftInputMode="adjustResize" android:exported="true" android:label="Sprint Demo" />
+        <activity
+            android:name="com.sprint.health.showcase.DesignSystemShowcaseActivity"
+            android:exported="true"
+            android:label="Sprint Design System Showcase"
+            android:theme="@style/Theme.Sprint">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.sprint.health.diagnostics.SensorDiagnosticActivity"
+            android:exported="true"
+            android:label="Sprint Sensor Diagnostics"
+            android:theme="@style/Theme.Sprint" />
+    </application>
+</manifest>

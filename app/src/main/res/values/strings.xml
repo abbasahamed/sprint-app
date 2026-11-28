@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sprint</string>
+    <string name="tagline">Your health, in motion.</string>
+    <string name="sprint_limited_history">Limited Health Connect history</string>
+    <plurals name="sync_held_items">
+        <item quantity="one">%d change held: the server rejected it, or it could not be verified or read</item>
+        <item quantity="other">%d changes held: the server rejected them, or they could not be verified or read</item>
+    </plurals>
+    <string name="sync_retry_held_items">Retry Held Items</string>
+</resources>

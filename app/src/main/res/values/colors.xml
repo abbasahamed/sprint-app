@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sprint_orange">#FF5938</color>
+    <color name="sprint_dark_bg">#101010</color>
+    <color name="sprint_dark_surface">#1C1C1E</color>
+    <color name="sprint_light_bg">#F2F2F7</color>
+    <color name="sprint_light_surface">#FFFFFF</color>
+</resources>
