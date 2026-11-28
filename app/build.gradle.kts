@@ -32,8 +32,10 @@ val localDebug = parseBooleanFlag("sprint.localBackend", "SPRINT_LOCAL_BACKEND")
 val hostedDebug = parseBooleanFlag("sprint.allowHostedDebug", "SPRINT_ALLOW_HOSTED_DEBUG")
 val unsignedVerification = parseBooleanFlag("sprint.allowUnsignedRelease", "SPRINT_ALLOW_UNSIGNED_RELEASE")
 val signedVerification = parseBooleanFlag("sprint.releaseVerification", "SPRINT_RELEASE_VERIFICATION")
+val previewDistribution = parseBooleanFlag("sprint.previewDistribution", "SPRINT_PREVIEW_DISTRIBUTION")
 check(!(unsignedVerification && signedVerification)) { "Choose either signed or unsigned release verification" }
 val verification = unsignedVerification || signedVerification
+check(!(verification && previewDistribution)) { "Choose either preview distribution or release verification" }
 val selectedMode = input("sprint.environment", "SPRINT_ENVIRONMENT")
 val mode = selectedMode.ifEmpty { if (localDebug) "local" else "offline" }
 val approvedStagingOrigin = input("sprint.approvedStagingOrigin", "SPRINT_APPROVED_STAGING_ORIGIN")
@@ -51,6 +53,7 @@ check(localDebug == (mode == "local") && hostedDebug == (mode == "staging")) {
     "Sprint backend mode and debug opt-in flags conflict"
 }
 check(!verification || mode != "production") { "Verification release requires a backend-free release" }
+check(!previewDistribution || mode == "offline") { "Preview distribution requires offline configuration" }
 if (mode in setOf("staging", "production")) {
     check(approvedStagingOrigin.isEmpty() || approvedStagingOrigin != approvedProductionOrigin) {
         "Staging and production require distinct approved backend origins"
@@ -67,13 +70,43 @@ val localAnon = if (localDebug) {
         .also(BackendPolicy::requireClientKey)
 } else ""
 
-val signingNamespace = if (verification) "verification" else "release"
-val signingEnvironment = if (verification) "SPRINT_VERIFICATION" else "SPRINT_RELEASE"
+val signingProperties = listOf("StoreFile", "StorePassword", "KeyAlias", "KeyPassword", "CertificateSha256")
+val signingVariables = listOf("STORE_FILE", "STORE_PASSWORD", "KEY_ALIAS", "KEY_PASSWORD", "CERTIFICATE_SHA256")
+fun hasAnySigningInput(propPrefix: String, envPrefix: String): Boolean =
+    signingProperties.zip(signingVariables).any { (prop, env) ->
+        input("sprint.$propPrefix$prop", "${envPrefix}_$env").isNotEmpty()
+    }
+
+when {
+    previewDistribution -> check(
+        !hasAnySigningInput("release", "SPRINT_RELEASE") &&
+            !hasAnySigningInput("verification", "SPRINT_VERIFICATION")
+    ) { "Preview distribution cannot reuse release or verification signing inputs" }
+    verification -> check(
+        !hasAnySigningInput("release", "SPRINT_RELEASE") &&
+            !hasAnySigningInput("preview", "SPRINT_PREVIEW")
+    ) { "Verification release cannot reuse release or preview signing inputs" }
+    else -> check(
+        !hasAnySigningInput("verification", "SPRINT_VERIFICATION") &&
+            !hasAnySigningInput("preview", "SPRINT_PREVIEW")
+    ) { "Signing namespace does not match selected release mode" }
+}
+
+val signingNamespace = when {
+    verification -> "verification"
+    previewDistribution -> "preview"
+    else -> "release"
+}
+val signingEnvironment = when {
+    verification -> "SPRINT_VERIFICATION"
+    previewDistribution -> "SPRINT_PREVIEW"
+    else -> "SPRINT_RELEASE"
+}
 fun signingInput(property: String, variable: String) =
     input("sprint.$signingNamespace$property", "${signingEnvironment}_$variable")
 
 // Offline normal tasks never read the production keystore or its settings.
-val signingEnabled = (verification && !unsignedVerification) || mode == "production"
+val signingEnabled = (verification && !unsignedVerification) || previewDistribution || mode == "production"
 val storePath = if (signingEnabled) signingInput("StoreFile", "STORE_FILE") else ""
 val storePasswordValue = if (signingEnabled) signingInput("StorePassword", "STORE_PASSWORD") else ""
 val aliasValue = if (signingEnabled) signingInput("KeyAlias", "KEY_ALIAS") else ""
@@ -82,13 +115,18 @@ val expectedCertificate = if (signingEnabled) signingInput("CertificateSha256", 
 val completeSigning = listOf(storePath, storePasswordValue, aliasValue, keyPasswordValue).all(String::isNotEmpty)
 val selectedKeystore = storePath.takeIf(String::isNotEmpty)?.let { rootProject.file(it) }
 
-if (verification) layout.buildDirectory.set(layout.projectDirectory.dir("build/verification"))
+when {
+    verification -> layout.buildDirectory.set(layout.projectDirectory.dir("build/verification"))
+    previewDistribution -> layout.buildDirectory.set(layout.projectDirectory.dir("build/preview"))
+}
 
 val validateReleaseOutput = tasks.register("validateReleaseOutput") {
     group = "verification"
     description = "Authorizes release APK, bundle and signing outputs."
     doLast {
-        if (!verification) {
+        if (previewDistribution) {
+            check(mode == "offline") { "Preview distribution requires offline configuration" }
+        } else if (!verification) {
             check(mode == "production") { "Distribution packaging requires explicit production backend configuration" }
         }
         if (unsignedVerification) return@doLast
@@ -118,7 +156,7 @@ val releaseOutputTasks = setOf(
     "packageReleaseUniversalApk", "signReleaseBundle", "signingConfigWriterRelease",
     "validateSigningRelease", "writeReleaseSigningConfigVersions", "buildReleasePreBundle",
     "extractApksForRelease", "extractApksFromBundleForRelease", "makeApkFromBundleForRelease",
-    "zipApksForRelease"
+    "zipApksForRelease", "installRelease"
 )
 tasks.configureEach {
     if (name in releaseOutputTasks) dependsOn(validateReleaseOutput)
@@ -136,6 +174,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0-alpha.1"
+        manifestPlaceholders["appLabel"] = "@string/app_name"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -164,9 +203,15 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            if (verification) {
-                applicationIdSuffix = ".verification"
-                versionNameSuffix = "-verification"
+            when {
+                verification -> {
+                    applicationIdSuffix = ".verification"
+                    versionNameSuffix = "-verification"
+                }
+                previewDistribution -> {
+                    applicationIdSuffix = ".preview"
+                    manifestPlaceholders["appLabel"] = "Sprint Preview"
+                }
             }
             signingConfig = if (completeSigning) signingConfigs.getByName("release") else null
             buildConfigField("String", "SPRINT_APPROVED_BACKEND_ORIGIN", buildConfigString(if (mode == "production") approvedHostedOrigin else ""))
@@ -201,6 +246,17 @@ android {
         // with zero Fragments. Android Lint's InvalidFragmentVersionForActivityResult check
         // falsely triggers when androidx.fragment is not explicitly declared as a dependency.
         disable += "InvalidFragmentVersionForActivityResult"
+    }
+}
+
+if (previewDistribution) {
+    androidComponents {
+        onVariants(selector().withBuildType("release")) { variant ->
+            variant.outputs.forEach { output ->
+                output.versionCode.set(2)
+                output.versionName.set("0.1.0-alpha.2")
+            }
+        }
     }
 }
 

@@ -18,10 +18,14 @@ PRODUCTION = "https://production.example.invalid"
 PUBLIC = "sb_publishable_" + "synthetic_client_fixture"
 BASE = {
     "environment": "offline", "localBackend": "false", "allowHostedDebug": "false",
-    "releaseVerification": "false", "allowUnsignedRelease": "false",
+    "releaseVerification": "false", "allowUnsignedRelease": "false", "previewDistribution": "false",
     "supabaseUrl": "", "supabaseAnonKey": "",
     "approvedStagingOrigin": "", "approvedProductionOrigin": "", "releaseStoreFile": "",
     "releaseStorePassword": "", "releaseKeyAlias": "", "releaseKeyPassword": "", "releaseCertificateSha256": "",
+    "verificationStoreFile": "", "verificationStorePassword": "", "verificationKeyAlias": "",
+    "verificationKeyPassword": "", "verificationCertificateSha256": "",
+    "previewStoreFile": "", "previewStorePassword": "", "previewKeyAlias": "",
+    "previewKeyPassword": "", "previewCertificateSha256": "",
 }
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(("SPRINT_", "SUPABASE_", "ORG_GRADLE_PROJECT_"))
        and k not in {"JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "GRADLE_OPTS"}}
@@ -76,6 +80,10 @@ def verify_signed(temp):
     signing_env = {"SPRINT_VERIFICATION_STORE_FILE": str(store), "SPRINT_VERIFICATION_STORE_PASSWORD": password,
                    "SPRINT_VERIFICATION_KEY_ALIAS": "verification", "SPRINT_VERIFICATION_KEY_PASSWORD": password,
                    "SPRINT_VERIFICATION_CERTIFICATE_SHA256": fingerprint}
+    verification_none = {
+        "verificationStoreFile": None, "verificationStorePassword": None,
+        "verificationKeyAlias": None, "verificationKeyPassword": None, "verificationCertificateSha256": None,
+    }
     distribution_env = {k.replace("SPRINT_VERIFICATION_", "SPRINT_RELEASE_"): v for k, v in signing_env.items()}
     probe("distribution gate accepts explicit approved origin and matching certificate",
           [":app:validateReleaseOutput"], ambient=distribution_env,
@@ -83,9 +91,10 @@ def verify_signed(temp):
           releaseStoreFile=None, releaseStorePassword=None, releaseKeyAlias=None,
           releaseKeyPassword=None, releaseCertificateSha256=None)
     probe("certificate mismatch rejected", [":app:bundleRelease"], "does not match the approved SHA-256",
-          ambient=signing_env | {"SPRINT_VERIFICATION_CERTIFICATE_SHA256": "0" * 64}, releaseVerification="true")
+          ambient=signing_env | {"SPRINT_VERIFICATION_CERTIFICATE_SHA256": "0" * 64},
+          releaseVerification="true", **verification_none)
     probe("disposable signed verification APK and AAB", [":app:assembleRelease", ":app:bundleRelease"],
-          ambient=signing_env, releaseVerification="true")
+          ambient=signing_env, releaseVerification="true", **verification_none)
 
     location = APP / "verification/outputs"
     apk = location / "apk/release/app-release.apk"
@@ -122,9 +131,108 @@ def sdk_tool(name):
     return tool
 
 
-def assert_package(apk):
+def assert_package(apk, expected="com.sprint.health.verification"):
     package = run([sdk_tool("aapt2"), "dump", "packagename", str(apk)])
-    assert package.returncode == 0 and package.stdout.strip() == b"com.sprint.health.verification", "Verification APK identity missing"
+    assert package.returncode == 0 and package.stdout.strip() == expected.encode(), f"Expected package {expected}"
+
+
+def generate_disposable_cert(temp, name, cn):
+    password = os.urandom(18).hex()
+    env = ENV | {"SPRINT_R8_FIXTURE_PASSWORD": password}
+    store = temp / f"{name}.p12"
+    opts = ["-storetype", "PKCS12", "-keystore", str(store), "-storepass:env", "SPRINT_R8_FIXTURE_PASSWORD", "-alias", name]
+    generation = run(["keytool", "-genkeypair", *opts, "-keyalg", "RSA", "-keysize", "2048",
+                      "-validity", "2", "-dname", f"CN={cn}"], env)
+    assert generation.returncode == 0, f"Disposable {name}-key generation failed"
+    store.chmod(0o600)
+    certificate = run(["keytool", "-exportcert", *opts], env)
+    assert certificate.returncode == 0, f"Cannot read disposable {name} certificate"
+    return store, password, hashlib.sha256(certificate.stdout).hexdigest()
+
+
+def verify_preview(temp, build_artifacts=False):
+    for task in (":app:assembleRelease", ":app:bundleRelease", ":app:packageRelease", ":app:aRel"):
+        probe(f"preview rejects missing signing for {task}", [task],
+              "requires explicit signing credentials", previewDistribution="true")
+    probe("preview rejects local backend", [":app:validateReleaseOutput"],
+          "requires offline configuration", previewDistribution="true", environment="local", localBackend="true")
+    probe("preview rejects staging backend", [":app:validateReleaseOutput"],
+          "requires offline configuration", previewDistribution="true", environment="staging", allowHostedDebug="true",
+          supabaseUrl=STAGING, supabaseAnonKey=PUBLIC)
+    probe("preview rejects production backend", [":app:validateReleaseOutput"],
+          "requires offline configuration", previewDistribution="true", environment="production",
+          supabaseUrl=PRODUCTION, supabaseAnonKey=PUBLIC)
+    probe("preview conflicts with releaseVerification", [":app:help"],
+          "Choose either preview distribution or release verification",
+          previewDistribution="true", releaseVerification="true")
+    probe("preview conflicts with allowUnsignedRelease", [":app:help"],
+          "Choose either preview distribution or release verification",
+          previewDistribution="true", allowUnsignedRelease="true")
+
+    store, password, fingerprint = generate_disposable_cert(temp, "preview", "Sprint Preview Test Only")
+    preview_env = {
+        "SPRINT_PREVIEW_STORE_FILE": str(store), "SPRINT_PREVIEW_STORE_PASSWORD": password,
+        "SPRINT_PREVIEW_KEY_ALIAS": "preview", "SPRINT_PREVIEW_KEY_PASSWORD": password,
+        "SPRINT_PREVIEW_CERTIFICATE_SHA256": fingerprint,
+    }
+    preview_none = {
+        "previewStoreFile": None, "previewStorePassword": None,
+        "previewKeyAlias": None, "previewKeyPassword": None, "previewCertificateSha256": None,
+    }
+    probe("preview accepts valid offline signing gate", [":app:validateReleaseOutput"],
+          ambient=preview_env, previewDistribution="true", **preview_none)
+    probe("preview rejects certificate mismatch", [":app:assembleRelease"],
+          "does not match the approved SHA-256",
+          ambient=preview_env | {"SPRINT_PREVIEW_CERTIFICATE_SHA256": "0" * 64}, previewDistribution="true", **preview_none)
+    probe("preview rejects missing certificate digest", [":app:bundleRelease"],
+          "requires the approved signing certificate SHA-256",
+          ambient=preview_env | {"SPRINT_PREVIEW_CERTIFICATE_SHA256": ""}, previewDistribution="true", **preview_none)
+    probe("preview rejects verification namespace overlap", [":app:validateReleaseOutput"],
+          "cannot reuse release or verification signing inputs",
+          ambient=preview_env | {"SPRINT_VERIFICATION_KEY_ALIAS": "overlap"}, previewDistribution="true",
+          **(preview_none | {"verificationKeyAlias": None}))
+    probe("preview rejects release namespace overlap", [":app:validateReleaseOutput"],
+          "cannot reuse release or verification signing inputs",
+          ambient=preview_env | {"SPRINT_RELEASE_KEY_ALIAS": "overlap"}, previewDistribution="true",
+          **(preview_none | {"releaseKeyAlias": None}))
+    probe("verification rejects preview namespace overlap", [":app:validateReleaseOutput"],
+          "cannot reuse release or preview signing inputs",
+          ambient=preview_env, releaseVerification="true", **preview_none)
+    probe("production rejects preview namespace overlap", [":app:validateReleaseOutput"],
+          "Signing namespace does not match selected release mode",
+          ambient=preview_env, environment="production", approvedProductionOrigin=PRODUCTION, supabaseUrl=PRODUCTION, supabaseAnonKey=PUBLIC, **preview_none)
+
+    if build_artifacts:
+        def tree_hashes(subpath):
+            base = APP / subpath
+            return {p.relative_to(APP): hashlib.sha256(p.read_bytes()).digest()
+                    for p in base.rglob("*") if p.is_file()} if base.exists() else {}
+
+        before_normal = tree_hashes("outputs")
+        before_verification = tree_hashes("verification/outputs")
+        probe("disposable signed preview APK and AAB", [":app:assembleRelease", ":app:bundleRelease"],
+              ambient=preview_env, previewDistribution="true", **preview_none)
+        location = APP / "preview/outputs"
+        apk = location / "apk/release/app-release.apk"
+        aab = location / "bundle/release/app-release.aab"
+        assert apk.is_file() and aab.is_file(), "Preview outputs missing"
+        digest = run([sdk_tool("apksigner"), "verify", "--print-certs", str(apk)])
+        assert digest.returncode == 0 and fingerprint.encode() in digest.stdout.lower(), "Preview APK certificate mismatch"
+        badging = run([sdk_tool("aapt2"), "dump", "badging", str(apk)])
+        assert badging.returncode == 0, "Preview aapt2 dump badging failed"
+        badging_text = badging.stdout.decode("utf-8", "ignore")
+        assert "package: name='com.sprint.health.preview'" in badging_text, f"Unexpected preview package in badging: {badging_text[:200]}"
+        assert "versionCode='2'" in badging_text and "versionName='0.1.0-alpha.2'" in badging_text, "Unexpected preview version in badging"
+        assert "application-label:'Sprint Preview'" in badging_text, "Missing Sprint Preview label in badging"
+        jar = run(["jarsigner", "-verify", str(aab)])
+        assert jar.returncode == 0 and b"jar verified." in jar.stdout.lower(), "Preview AAB signature verification failed"
+        assert b"com.sprint.health.preview" in bundle_manifest(aab), "Preview bundle manifest ID mismatch"
+        build_config(APP / "preview", "release", DEBUG="false", APPLICATION_ID='"com.sprint.health.preview"',
+                     VERSION_CODE="2", VERSION_NAME='"0.1.0-alpha.2"', SPRINT_ENVIRONMENT='"unconfigured"',
+                     SPRINT_PROD_URL='""', SPRINT_PROD_ANON_KEY='""')
+        assert tree_hashes("outputs") == before_normal and tree_hashes("verification/outputs") == before_verification, \
+            "Preview build mutated normal or verification output directories"
+        print("PASS isolated preview APK, AAB, version, label, certificate and directory isolation verified", flush=True)
 
 
 def bundle_manifest(aab):
@@ -187,6 +295,7 @@ def main():
                      SPRINT_PROD_URL='""', SPRINT_PROD_ANON_KEY='""')
         probe("contradictory verification signing modes", [":app:assembleRelease"],
               "Choose either signed or unsigned release verification", releaseVerification="true", allowUnsignedRelease="true")
+        verify_preview(temp, build_artifacts=options.artifacts)
         if options.artifacts:
             def normal_release_outputs():
                 return {p.relative_to(APP): hashlib.sha256(p.read_bytes()).digest()
