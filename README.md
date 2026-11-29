@@ -12,22 +12,31 @@ An offline-first native Android fitness journal built with Jetpack Compose, Clas
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.1.10-1F2937?style=flat-square&logo=kotlin&logoColor=white)](app/build.gradle.kts)
 [![Room](https://img.shields.io/badge/Room-v6-1F2937?style=flat-square)](ARCHITECTURE.md)
 [![Supabase](https://img.shields.io/badge/Supabase-17%20Migrations-1F2937?style=flat-square&logo=supabase&logoColor=white)](docs/self-hosting.md)
-
-<br>
+[![Sprint Preview](https://img.shields.io/badge/Download-Sprint%20Preview%20v0.1.0--alpha.2-FF5938?style=flat-square&logo=android&logoColor=white)](https://github.com/abbasahamed/sprint-app/releases/download/v0.1.0-alpha.2/Sprint-v0.1.0-alpha.2.apk)
 
 <p>
-  <img src="docs/screenshots/home-dark.png" alt="Sprint Home screen with the 360-degree activity dial in Dark Obsidian" width="210">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/training-dark.png" alt="Sprint Training screen with curated routines and exercise library" width="210">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/workout-dark.png" alt="Sprint Active Workout session with rest timer and set logging" width="210">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/workout-light.png" alt="Sprint Active Workout session in Porcelain Light" width="210">
+  <strong><a href="https://github.com/abbasahamed/sprint-app/releases/tag/v0.1.0-alpha.2">Download Sprint Preview APK (v0.1.0-alpha.2)</a></strong> &middot; <a href="https://github.com/abbasahamed/sprint-app/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt">SHA256SUMS.txt</a>
 </p>
 
-<sub>Captured on the API 33 emulator running <strong>Sprint Preview</strong> (<code>0.1.0-alpha.2</code>) in offline Guest mode with synthetic workout data. See the full <a href="docs/screenshots/README.md">12-screen Dark &amp; Light gallery</a>.</sub>
-
 </div>
+
+### Dark Obsidian
+
+| Home | Training | Active workout |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home-dark.png" alt="Sprint Home screen in Dark Obsidian with 8,426 synthetic steps" width="240"> | <img src="docs/screenshots/training-dark.png" alt="Sprint Training screen in Dark Obsidian with curated routines and exercise library" width="240"> | <img src="docs/screenshots/workout-dark.png" alt="Sprint Active Workout session in Dark Obsidian with rest timer and 60 kg × 10 set logging" width="240"> |
+
+### Porcelain Light
+
+| Home | Training | Active workout |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home-light.png" alt="Sprint Home screen in Porcelain Light with 8,426 synthetic steps" width="240"> | <img src="docs/screenshots/training-light.png" alt="Sprint Training screen in Porcelain Light with curated routines and exercise library" width="240"> | <img src="docs/screenshots/workout-light.png" alt="Sprint Active Workout session in Porcelain Light with rest timer and 60 kg × 10 set logging" width="240"> |
+
+<p align="center">
+  <strong><a href="docs/screenshots/README.md">View full 12-screen Dark &amp; Light gallery</a></strong> (Home, Health, Training, Active Workout, Trends, Profile)
+</p>
+
+> *Populated screenshots above were captured on the `SprintAPI33` emulator in debug demo mode using synthetic athlete and workout data. The downloadable **Sprint Preview** (`0.1.0-alpha.2`) APK ships offline-only without fabricated health records and displays `—` until Health Connect or physical step data is available.*
 
 ---
 

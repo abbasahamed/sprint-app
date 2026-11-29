@@ -1,6 +1,8 @@
 # Sprint Screenshot Gallery
 
-Captured on the `SprintAPI33` emulator (`1080×2400`, `420 dpi`, `font_scale = 1.0`) running the minified signed **Sprint Preview** (`com.sprint.health.preview`, `0.1.0-alpha.2`) APK in offline **Guest mode** with synthetic workout data. Health metrics display honest unavailable (`—`) states where no Health Connect provider is installed on the emulator.
+Captured on the `SprintAPI33` emulator (`1080×2400`, `420 dpi`, `font_scale = 1.0`, `09:41` status bar) in debug demo mode using coherent synthetic athlete and workout fixtures (`8,426` steps, `6.2 km`, `386 kcal`, `72 min`, `7h 24m` sleep, and a `60.0 kg × 10` Barbell bench press session).
+
+> *Note: Populated screenshots showcase Sprint's UI using synthetic demonstration data. The downloadable offline **Sprint Preview** (`0.1.0-alpha.2`) APK never fabricates health metrics and displays `—` until on-device Health Connect or physical step data is available.*
 
 | Destination | Dark Obsidian | Porcelain Light |
 |---|---|---|
