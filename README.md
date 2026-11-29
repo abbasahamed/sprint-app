@@ -24,13 +24,13 @@ An offline-first native Android fitness journal built with Jetpack Compose, Clas
 
 | Home | Training | Active workout |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home-dark.png" alt="Sprint Home screen in Dark Obsidian with 8,426 synthetic steps" width="240"> | <img src="docs/screenshots/training-dark.png" alt="Sprint Training screen in Dark Obsidian with curated routines and exercise library" width="240"> | <img src="docs/screenshots/workout-dark.png" alt="Sprint Active Workout session in Dark Obsidian with rest timer and 60 kg × 10 set logging" width="240"> |
+| <img src="docs/screenshots/sprint-home-dark.png" alt="Sprint Home screen in Dark Obsidian with 8,426 synthetic steps" width="240"> | <img src="docs/screenshots/sprint-training-dark.png" alt="Sprint Training screen in Dark Obsidian with curated routines and exercise library" width="240"> | <img src="docs/screenshots/sprint-workout-dark.png" alt="Sprint Active Workout session in Dark Obsidian with rest timer and 60 kg × 10 set logging" width="240"> |
 
 ### Porcelain Light
 
 | Home | Training | Active workout |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home-light.png" alt="Sprint Home screen in Porcelain Light with 8,426 synthetic steps" width="240"> | <img src="docs/screenshots/training-light.png" alt="Sprint Training screen in Porcelain Light with curated routines and exercise library" width="240"> | <img src="docs/screenshots/workout-light.png" alt="Sprint Active Workout session in Porcelain Light with rest timer and 60 kg × 10 set logging" width="240"> |
+| <img src="docs/screenshots/sprint-home-light.png" alt="Sprint Home screen in Porcelain Light with 8,426 synthetic steps" width="240"> | <img src="docs/screenshots/sprint-training-light.png" alt="Sprint Training screen in Porcelain Light with curated routines and exercise library" width="240"> | <img src="docs/screenshots/sprint-workout-light.png" alt="Sprint Active Workout session in Porcelain Light with rest timer and 60 kg × 10 set logging" width="240"> |
 
 <p align="center">
   <strong><a href="docs/screenshots/README.md">View full 12-screen Dark &amp; Light gallery</a></strong> (Home, Health, Training, Active Workout, Trends, Profile)

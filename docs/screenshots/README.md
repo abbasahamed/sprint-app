@@ -6,9 +6,9 @@ Captured on the `SprintAPI33` emulator (`1080×2400`, `420 dpi`, `font_scale = 1
 
 | Destination | Dark Obsidian | Porcelain Light |
 |---|---|---|
-| **Home** | ![Home Dark](home-dark.png) | ![Home Light](home-light.png) |
-| **Health** | ![Health Dark](health-dark.png) | ![Health Light](health-light.png) |
-| **Training** | ![Training Dark](training-dark.png) | ![Training Light](training-light.png) |
-| **Active Workout** | ![Workout Dark](workout-dark.png) | ![Workout Light](workout-light.png) |
-| **Trends** | ![Trends Dark](trends-dark.png) | ![Trends Light](trends-light.png) |
-| **Profile** | ![Profile Dark](profile-dark.png) | ![Profile Light](profile-light.png) |
+| **Home** | ![Home Dark](sprint-home-dark.png) | ![Home Light](sprint-home-light.png) |
+| **Health** | ![Health Dark](sprint-health-dark.png) | ![Health Light](sprint-health-light.png) |
+| **Training** | ![Training Dark](sprint-training-dark.png) | ![Training Light](sprint-training-light.png) |
+| **Active Workout** | ![Workout Dark](sprint-workout-dark.png) | ![Workout Light](sprint-workout-light.png) |
+| **Trends** | ![Trends Dark](sprint-trends-dark.png) | ![Trends Light](sprint-trends-light.png) |
+| **Profile** | ![Profile Dark](sprint-profile-dark.png) | ![Profile Light](sprint-profile-light.png) |
